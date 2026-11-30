@@ -11,6 +11,11 @@
 script = ExtResource("1_63vud")
 tileset = "forest"
 win_condition = "kill_all"
+background1 = "forest1"
+background2 = "forest2"
+background3 = "forest3"
+background4 = "forest4"
+background5 = "forest5"
 grid_size = Vector2i(48, 16)
 
 [node name="Tiles" type="TileMapLayer" parent="." unique_id=109293997]

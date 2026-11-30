@@ -5,6 +5,7 @@ extends Control
 
 const PARALLAX := [0.0, 0.2, 0.4, 0.6, 0.8]
 const OVERSCAN := 0.06
+const VERTICAL_OVERSCAN := 0.12
 
 var game = null
 
@@ -31,6 +32,7 @@ func _draw() -> void:
 
 	var cam = game.camera
 	var delta: Vector2 = cam.target - game.background_origin
+	var depth: float = _level_depth()
 
 	for i in range(5):
 		if i >= game.background_textures.size():
@@ -46,16 +48,29 @@ func _draw() -> void:
 		var base_w: float = maxf(screen.x, scaled_w) if aspect > 4.0 / 3.0 else screen.x
 
 		var factor: float = PARALLAX[i]
-		var overscan: float = OVERSCAN * factor
-		var draw_w: float = base_w * (1.0 + overscan * 2.0)
-		var draw_h: float = screen.y * (1.0 + overscan * 2.0)
+		var h_overscan: float = OVERSCAN * factor
+		# Layers 2-5 also move vertically with level depth. Layer 1 stays
+		# anchored to the screen's top and bottom.
+		var v_overscan: float = VERTICAL_OVERSCAN * factor if i > 0 else 0.0
+		var draw_w: float = base_w * (1.0 + h_overscan * 2.0)
+		var draw_h: float = screen.y * (1.0 + v_overscan * 2.0)
 		var max_x: float = maxf(0.0, (draw_w - screen.x) * 0.5)
-		var max_y: float = maxf(0.0, (draw_h - screen.y) * 0.5)
+		var v_room: float = draw_h - screen.y
 
 		var px: float = clampf(-delta.x * cam.zoom * factor, -max_x, max_x)
-		var py: float = clampf(-delta.y * cam.zoom * factor, -max_y, max_y)
+		# Show the top of the art near the level top and the bottom near the
+		# level bottom. Layer 1 has v_room = 0, so it ignores this.
+		var py: float = (0.5 - depth) * v_room
 		var pos := Vector2(
 			(screen.x - draw_w) * 0.5 + px,
 			(screen.y - draw_h) * 0.5 + py
 		)
 		draw_texture_rect(tex, Rect2(pos, Vector2(draw_w, draw_h)), false)
+
+
+func _level_depth() -> float:
+	if game == null:
+		return 0.5
+	var span: float = maxf(float(game.level_height) - Defines.TILE_SIZE, 1.0)
+	var y: float = game.player.y if game.player != null else game.camera.target.y
+	return clampf(y / span, 0.0, 1.0)

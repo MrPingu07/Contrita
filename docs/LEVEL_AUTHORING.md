@@ -121,9 +121,13 @@ background3=trees
 
 - Names resolve to `assets/backgrounds/<name>.png`; `.png` and explicit
   `res://...` paths are also accepted.
-- `background1` is the farthest layer (static), `background5` the nearest.
-  Parallax factors are `0.0, 0.2, 0.4, 0.6, 0.8`, applied against camera
-  movement and clamped inside a small overscan so no empty edges appear.
+- `background1` is the farthest layer and stays anchored to the screen
+  vertically (top/bottom tied to the viewport). `background5` is the nearest.
+  Horizontal parallax factors are `0.0, 0.2, 0.4, 0.6, 0.8`, applied against
+  camera movement and clamped inside a small overscan so no empty edges appear.
+- Layers 2–5 also move vertically based on how close the player is to the top
+  or bottom of the level: near the top they show the upper part of the art,
+  near the bottom the lower part. Layer 1 ignores this vertical movement.
 - Height always fills the screen. If the image is wider than 4:3, its extra
   width is revealed on wider displays instead of being stretched. A 4:3 or
   narrower image is stretched horizontally to fill.

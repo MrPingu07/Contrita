@@ -3,8 +3,10 @@
 Background images referenced by level headers `background1`..`background5`.
 
 - Header example: `background1=sky` → `assets/backgrounds/sky.png`.
-- Layer `1` is the farthest (fixed); layer `5` is the nearest.
-- Parallax factors: `0.0, 0.2, 0.4, 0.6, 0.8`.
+- Layer `1` is the farthest and stays anchored to the screen vertically;
+  layers `2`–`5` also move vertically with the player's depth in the level
+  (top art near the level top, bottom art near the level bottom).
+- Horizontal parallax factors: `0.0, 0.2, 0.4, 0.6, 0.8`.
 - Height always fills the screen. Images wider than 4:3 reveal their extra
   width on wider displays; 4:3-or-narrower images are stretched horizontally.
 - A small overscan is applied to moving layers so parallax never exposes empty

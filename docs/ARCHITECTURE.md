@@ -315,8 +315,9 @@ to the level `tileset` pack and then to `assets/tilesets/default/`. See
 `docs/LEVEL_AUTHORING.md` for the full header and atlas conventions.
 
 `background1`..`background5` add screen-space parallax layers drawn behind the
-world from `assets/backgrounds/<name>.png`, with automatic depth factors and
-wide-image reveal as described in `docs/LEVEL_AUTHORING.md`.
+world from `assets/backgrounds/<name>.png`. Layers use automatic horizontal
+depth factors; layers 2–5 additionally track the player's vertical depth in
+the level while layer 1 stays screen-bound. See `docs/LEVEL_AUTHORING.md`.
 
 `GameOverlay` draws the HUD (`WEAPON: ...` at 20,20 and the controls hint at
 20,450) and the pause canvas (75% of the screen, same options and sizes as C).
