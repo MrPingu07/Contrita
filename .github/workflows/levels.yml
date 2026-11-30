@@ -1,0 +1,25 @@
+name: Level sync
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-levels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot
+        run: |
+          curl -fsSL -o godot.zip \
+            https://github.com/godotengine/godot/releases/download/4.8-rc1/Godot_v4.8-rc1_linux.x86_64.zip
+          unzip -q godot.zip
+          mv Godot_v4.8-rc1_linux.x86_64 godot
+          chmod +x godot
+
+      - name: Import project resources
+        run: ./godot --headless --path . --editor --quit || true
+
+      - name: Verify TXT levels match TSCN sources
+        run: ./godot --headless --path . --script res://tools/level_cli.gd -- check
