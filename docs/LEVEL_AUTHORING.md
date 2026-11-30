@@ -128,4 +128,4 @@ switches to `Game.tscn`; `LevelParser` accepts both `.txt` and `.tscn`.
 - [x] TSCN → TXT exporter.
 - [x] Headless CLI (`tools/level_cli.gd`).
 - [x] Editor dock (Play / Import / Export).
-- [ ] Round-trip / sync checks in CI.
+- [x] Round-trip / sync checks in CI (`.github/workflows/levels.yml`).
