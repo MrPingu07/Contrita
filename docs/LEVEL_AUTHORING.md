@@ -90,6 +90,17 @@ godot --headless --path . --script res://tools/level_cli.gd -- import res://asse
 godot --headless --path . --script res://tools/level_cli.gd -- export res://levels_src/level1.tscn
 ```
 
+## Editor dock
+
+Enable **Project Settings → Plugins → Contrita Level Authoring** (it is
+enabled by default in `project.godot`). The toolbar then shows:
+
+- **Play Level** — runs the currently edited `levels_src/*.tscn` through the
+  real game.
+- **Export TXT** — writes `assets/levels/<name>.txt` from the current scene.
+- **Import TXT** — rebuilds and reopens the current scene from its `.txt`.
+- **Export All / Import All** — batch versions of the above.
+
 ## Sync policy
 
 - **Export** rewrites `assets/levels/<name>.txt` from the `.tscn` source.
@@ -116,5 +127,5 @@ switches to `Game.tscn`; `LevelParser` accepts both `.txt` and `.tscn`.
 - [x] TXT → TSCN importer.
 - [x] TSCN → TXT exporter.
 - [x] Headless CLI (`tools/level_cli.gd`).
-- [ ] Editor dock (Play / Import / Export).
+- [x] Editor dock (Play / Import / Export).
 - [ ] Round-trip / sync checks in CI.
