@@ -19,7 +19,6 @@ var enemy_texture: Texture2D = null
 var player_texture: Texture2D = null
 var bullet_texture: Texture2D = null
 var background_textures: Array[Texture2D] = []
-var background_origin: Vector2 = Vector2.ZERO
 
 var player: Player = null
 var runners: Array[Runner] = []
@@ -142,7 +141,6 @@ func load_level(level_path: String) -> void:
 	var screen_size := _screen_size()
 	camera.init(Vector2(player.x + 20.0, player.y + 20.0), screen_size)
 	_apply_camera_to_node()
-	background_origin = camera.target
 	if background_layer != null:
 		background_layer.queue_redraw()
 

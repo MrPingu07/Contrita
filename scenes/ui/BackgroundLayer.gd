@@ -4,7 +4,7 @@ extends Control
 ## Layer 1 is the farthest (static); 5 is the nearest (moves the most).
 
 const PARALLAX := [0.0, 0.2, 0.4, 0.6, 0.8]
-const OVERSCAN := 0.06
+const OVERSCAN := 0.15
 const VERTICAL_OVERSCAN := 0.12
 
 var game = null
@@ -31,7 +31,7 @@ func _draw() -> void:
 		return
 
 	var cam = game.camera
-	var delta: Vector2 = cam.target - game.background_origin
+	var progress_x: float = _level_progress_x()
 	var depth: float = _level_depth()
 
 	for i in range(5):
@@ -57,7 +57,10 @@ func _draw() -> void:
 		var max_x: float = maxf(0.0, (draw_w - screen.x) * 0.5)
 		var v_room: float = draw_h - screen.y
 
-		var px: float = clampf(-delta.x * cam.zoom * factor, -max_x, max_x)
+		# Map 0%..100% of level travel to the full overscan range. This keeps
+		# the parallax moving continuously instead of saturating after a few
+		# pixels of camera motion.
+		var px: float = lerpf(max_x, -max_x, progress_x)
 		# Show the top of the art near the level top and the bottom near the
 		# level bottom. Layer 1 has v_room = 0, so it ignores this.
 		var py: float = (0.5 - depth) * v_room
@@ -66,6 +69,19 @@ func _draw() -> void:
 			(screen.y - draw_h) * 0.5 + py
 		)
 		draw_texture_rect(tex, Rect2(pos, Vector2(draw_w, draw_h)), false)
+
+
+func _level_progress_x() -> float:
+	if game == null:
+		return 0.5
+	var cam = game.camera
+	var half_w: float = cam.offset.x / cam.zoom
+	var left: float = half_w
+	var right: float = float(game.level_width) - half_w
+	var span: float = right - left
+	if span <= 0.001:
+		return 0.5
+	return clampf((cam.target.x - left) / span, 0.0, 1.0)
 
 
 func _level_depth() -> float:
