@@ -2,26 +2,46 @@ extends Control
 
 ## Screen-space parallax backgrounds (background1..5 level headers).
 ## Layer 1 is the farthest (static); 5 is the nearest (moves the most).
+##
+## Filtering is per layer: nearest (pixel art) by default, or bilinear when the
+## header value carries the -bilinear suffix.
 
 const PARALLAX := [0.0, 0.2, 0.4, 0.6, 0.8]
 const OVERSCAN := 0.15
 const VERTICAL_OVERSCAN := 0.12
 
 var game = null
+var _layers: Array[TextureRect] = []
+
+
+func _ready() -> void:
+	for i in range(5):
+		var rect := TextureRect.new()
+		rect.name = "Layer%d" % (i + 1)
+		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rect.stretch_mode = TextureRect.STRETCH_SCALE
+		rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		rect.visible = false
+		add_child(rect)
+		_layers.append(rect)
 
 
 func set_game(value) -> void:
 	game = value
-	queue_redraw()
 
 
 func _process(_delta: float) -> void:
-	if game != null:
-		queue_redraw()
+	_update_layers()
 
 
-func _draw() -> void:
+func _update_layers() -> void:
+	if _layers.is_empty():
+		return
+
 	if game == null or not game.is_level_loaded():
+		for rect in _layers:
+			rect.visible = false
 		return
 
 	var screen := size
@@ -35,11 +55,22 @@ func _draw() -> void:
 	var depth: float = _level_depth()
 
 	for i in range(5):
-		if i >= game.background_textures.size():
-			break
-		var tex: Texture2D = game.background_textures[i]
+		var rect: TextureRect = _layers[i]
+		var tex: Texture2D = null
+		if i < game.background_textures.size():
+			tex = game.background_textures[i]
 		if tex == null:
+			rect.visible = false
 			continue
+
+		var bilinear: bool = false
+		if i < game.background_bilinear.size():
+			bilinear = game.background_bilinear[i]
+		rect.texture = tex
+		rect.texture_filter = (
+			CanvasItem.TEXTURE_FILTER_LINEAR if bilinear
+			else CanvasItem.TEXTURE_FILTER_NEAREST
+		)
 
 		# Height fills the screen. Wider art reveals its extra width instead of
 		# stretching; 4:3-or-narrower art is stretched to fill.
@@ -64,11 +95,12 @@ func _draw() -> void:
 		# Show the top of the art near the level top and the bottom near the
 		# level bottom. Layer 1 has v_room = 0, so it ignores this.
 		var py: float = (0.5 - depth) * v_room
-		var pos := Vector2(
+		rect.position = Vector2(
 			(screen.x - draw_w) * 0.5 + px,
 			(screen.y - draw_h) * 0.5 + py
 		)
-		draw_texture_rect(tex, Rect2(pos, Vector2(draw_w, draw_h)), false)
+		rect.size = Vector2(draw_w, draw_h)
+		rect.visible = true
 
 
 func _level_progress_x() -> float:

@@ -31,7 +31,7 @@ func role_texture(pack_name: String, role: String) -> Texture2D:
 
 
 func background_texture(image_name: String) -> Texture2D:
-	var name := image_name.strip_edges()
+	var name := background_image_name(image_name)
 	if name.is_empty():
 		return null
 	var path: String
@@ -42,6 +42,17 @@ func background_texture(image_name: String) -> Texture2D:
 	else:
 		path = "res://assets/backgrounds/" + name + ".png"
 	return _load_cached(path)
+
+
+func background_image_name(image_name: String) -> String:
+	var name := image_name.strip_edges()
+	if name.ends_with("-bilinear"):
+		name = name.substr(0, name.length() - 9).strip_edges()
+	return name
+
+
+func background_is_bilinear(image_name: String) -> bool:
+	return image_name.strip_edges().ends_with("-bilinear")
 
 
 func clear_cache() -> void:

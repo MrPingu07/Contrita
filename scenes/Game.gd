@@ -19,6 +19,7 @@ var enemy_texture: Texture2D = null
 var player_texture: Texture2D = null
 var bullet_texture: Texture2D = null
 var background_textures: Array[Texture2D] = []
+var background_bilinear: Array[bool] = []
 
 var player: Player = null
 var runners: Array[Runner] = []
@@ -165,8 +166,11 @@ func _resolve_tilesets(data: LevelData) -> void:
 
 func _resolve_backgrounds(data: LevelData) -> void:
 	background_textures.clear()
+	background_bilinear.clear()
 	for i in range(5):
-		background_textures.append(Assets.background_texture(data.backgrounds[i]))
+		var spec: String = data.backgrounds[i]
+		background_textures.append(Assets.background_texture(spec))
+		background_bilinear.append(Assets.background_is_bilinear(spec))
 
 
 func is_level_loaded() -> bool:

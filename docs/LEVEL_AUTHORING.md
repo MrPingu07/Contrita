@@ -121,6 +121,9 @@ background3=trees
 
 - Names resolve to `assets/backgrounds/<name>.png`; `.png` and explicit
   `res://...` paths are also accepted.
+- Filtering is per layer and defaults to nearest-neighbor to keep the pixel-art
+  look. Add the `-bilinear` suffix to a value to smooth that layer:
+  `background1=sky-bilinear`.
 - `background1` is the farthest layer and stays anchored to the screen
   vertically (top/bottom tied to the viewport). `background5` is the nearest.
   Horizontal parallax factors are `0.0, 0.2, 0.4, 0.6, 0.8`. Each layer maps
