@@ -127,9 +127,11 @@ background3=trees
   the camera's 0–100% horizontal travel through the level to the full parallax
   range, so movement is continuous and does not saturate after a short pan.
   Horizontal overscan scales with the factor to keep edges covered.
-- Layers 2–5 also move vertically based on how close the camera is to the top
-  or bottom of the level: near the top they show the upper part of the art,
-  near the bottom the lower part. Layer 1 ignores this vertical movement.
+- Layers 2–5 also move vertically based on the camera's travel from the top
+  of the level (camera target `y = 0`) to the camera's lowest position at the
+  level bottom. Near the top they show the upper part of the art, near the
+  bottom the lower part. This works even when the level is shorter than the
+  viewport. Layer 1 ignores this vertical movement.
 - Height always fills the screen. If the image is wider than 4:3, its extra
   width is revealed on wider displays instead of being stretched. A 4:3 or
   narrower image is stretched horizontally to fill.

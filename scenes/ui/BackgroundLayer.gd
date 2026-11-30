@@ -89,9 +89,10 @@ func _level_depth() -> float:
 		return 0.5
 	var cam = game.camera
 	var half_h: float = cam.offset.y / cam.zoom
-	var top: float = half_h
-	var bottom: float = float(game.level_height) - half_h
-	var span: float = bottom - top
-	if span <= 0.001:
-		return 0.5
-	return clampf((cam.target.y - top) / span, 0.0, 1.0)
+	# The camera is only clamped at the bottom of the level; at the top it can
+	# follow the player above y=0. Normalize from the level top (0) to the
+	# camera's lowest target, which also works for levels shorter than the
+	# viewport.
+	var top: float = 0.0
+	var bottom: float = maxf(float(game.level_height) - half_h, 1.0)
+	return clampf((cam.target.y - top) / bottom, 0.0, 1.0)
