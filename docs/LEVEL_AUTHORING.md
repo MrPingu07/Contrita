@@ -71,16 +71,35 @@ not change.
   headers, `exit:N`, `moving:N`, then `---`.
 - Unknown headers are preserved in `LevelSource.extra_headers`.
 
+## Commands
+
+Run Godot headless with the project path:
+
+```bash
+# TXT -> visual scene
+godot --headless --path . --script res://tools/level_cli.gd -- import-all
+
+# visual scene -> shipped TXT
+godot --headless --path . --script res://tools/level_cli.gd -- export-all
+
+# verify that every committed .txt matches its .tscn source (CI)
+godot --headless --path . --script res://tools/level_cli.gd -- check
+
+# single files
+godot --headless --path . --script res://tools/level_cli.gd -- import res://assets/levels/level1.txt
+godot --headless --path . --script res://tools/level_cli.gd -- export res://levels_src/level1.tscn
+```
+
 ## Sync policy
 
 - **Export** rewrites `assets/levels/<name>.txt` from the `.tscn` source.
 - **Import TXT** rebuilds the `.tscn` from a user-edited `.txt`.
 - `.tscn` wins by default; importing is explicit. There is no automatic
   timestamp-based syncing, to avoid surprising overwrites.
-- CI verifies that exported `.txt` matches the committed `.txt`.
+- `check` verifies that exported `.txt` matches the committed `.txt`.
 
-The exporter, importer, and editor dock are implemented by
-`tools/level_cli.gd` and `addons/level_editor/` (see the status section below).
+Unknown grid characters are treated as air, matching the runtime parser, and
+are not preserved by a round-trip.
 
 ## Playing a level
 
@@ -93,8 +112,9 @@ switches to `Game.tscn`; `LevelParser` accepts both `.txt` and `.tscn`.
 - [x] Shared text codec (`LevelCodec`).
 - [x] Authoring scene types and dedicated entity scenes.
 - [x] Placeholder tileset and `LevelTileSet`.
-- [ ] `.tscn` runtime loader (`LevelSceneReader`).
-- [ ] TXT → TSCN importer.
-- [ ] TSCN → TXT exporter.
-- [ ] Editor dock and headless CLI.
-- [ ] Round-trip / sync checks.
+- [x] `.tscn` runtime loader (`LevelSceneIO`).
+- [x] TXT → TSCN importer.
+- [x] TSCN → TXT exporter.
+- [x] Headless CLI (`tools/level_cli.gd`).
+- [ ] Editor dock (Play / Import / Export).
+- [ ] Round-trip / sync checks in CI.

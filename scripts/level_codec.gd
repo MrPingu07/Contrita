@@ -181,10 +181,17 @@ static func parse(path: String) -> LevelData:
 			mp.path_end.y += mp.rect.position.y
 
 	# Merge contiguous same-motion tiles into collision surfaces once, at load.
-	data.moving_platform_groups.assign(MovingPlatformGroup.build(data.moving_platforms))
-
-	_compute_wall_faces(data)
+	_finalize(data)
 	return data
+
+
+static func finalize_data(data: LevelData) -> void:
+	_finalize(data)
+
+
+static func _finalize(data: LevelData) -> void:
+	data.moving_platform_groups.assign(MovingPlatformGroup.build(data.moving_platforms))
+	_compute_wall_faces(data)
 
 
 static func encode(data: LevelData) -> String:

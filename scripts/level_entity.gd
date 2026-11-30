@@ -33,9 +33,8 @@ func _draw() -> void:
 		return
 
 	var color: Color = COLORS.get(kind, Color.MAGENTA)
-	var half := Defines.TILE_SIZE * 0.5
 	draw_rect(
-		Rect2(Vector2(-half, -half), Vector2(Defines.TILE_SIZE, Defines.TILE_SIZE)),
+		Rect2(Vector2.ZERO, Vector2(Defines.TILE_SIZE, Defines.TILE_SIZE)),
 		color,
 		false,
 		1.0
@@ -44,7 +43,7 @@ func _draw() -> void:
 	if not label.is_empty():
 		draw_string(
 			ThemeDB.fallback_font,
-			Vector2(-half + 2.0, half - 2.0),
+			Vector2(2.0, Defines.TILE_SIZE - 2.0),
 			label,
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
@@ -54,8 +53,9 @@ func _draw() -> void:
 
 	if kind == "moving_platform":
 		var target := Vector2(offset_tiles) * Defines.TILE_SIZE
-		draw_line(Vector2.ZERO, target, color, 1.0)
-		draw_circle(target, 2.5, color)
+		var center := Vector2(Defines.TILE_SIZE, Defines.TILE_SIZE) * 0.5
+		draw_line(center, center + target, color, 1.0)
+		draw_circle(center + target, 2.5, color)
 
 
 func _label() -> String:

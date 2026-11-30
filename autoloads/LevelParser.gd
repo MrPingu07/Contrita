@@ -7,6 +7,8 @@ extends Node
 
 
 func load_level(file_path: String) -> LevelData:
+	if file_path.ends_with(".tscn"):
+		return LevelSceneIO.load_scene(file_path)
 	return LevelCodec.parse(file_path)
 
 

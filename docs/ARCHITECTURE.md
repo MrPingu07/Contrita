@@ -83,9 +83,12 @@ SceneManager.change_scene("res://scenes/Game.tscn",
 ```
 
 ### LevelParser (autoload)
-`load_level(path) -> LevelData`. Thin facade over `LevelCodec`:
-- `LevelCodec.parse()` decodes the `.txt` format (headers + tile grid) into
+`load_level(path) -> LevelData`. Thin facade over `LevelCodec` and
+`LevelSceneIO`:
+- `.txt` files are decoded by `LevelCodec.parse()` (headers + tile grid) into
   `LevelData` exactly like `level_loader.c`.
+- `.tscn` authoring scenes are decoded by `LevelSceneIO.load_scene()` for
+  editor previews (F6 on `levels_src/*.tscn`). Exported builds still use `.txt`.
 - `LevelCodec.encode()` writes a `LevelData` back to canonical `.txt`; the
   authoring tools use it so runtime loading and export share one format.
 - Recognized headers: `tileset`, `win`, `music`, `exit:N`, `moving:N`. Unknown

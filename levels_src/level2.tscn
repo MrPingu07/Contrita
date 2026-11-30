@@ -1,0 +1,69 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/level_source.gd" id="1_rg3g4"]
+[ext_resource type="TileSet" path="res://resources/level_tileset.tres" id="2_e6cro"]
+[ext_resource type="PackedScene" path="res://addons/level_editor/entities/player_spawn.tscn" id="3_16mnd"]
+[ext_resource type="Script" path="res://scripts/level_entity.gd" id="4_lre16"]
+[ext_resource type="PackedScene" path="res://addons/level_editor/entities/exit_spawn.tscn" id="5_ylae3"]
+
+[node name="level2" type="Node2D" unique_id=1373842184]
+script = ExtResource("1_rg3g4")
+tileset = "cave"
+grid_size = Vector2i(48, 18)
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=60632761]
+tile_map_data = PackedByteArray("AAAHAAEAAAABAAEAAAAWAAIAAAABAAAAAAAjAAIAAAABAAAAAAAnAAIAAAACAAAAAAADAAQAAAABAAIAAAAoAAQAAAABAAIAAAAsAAUAAAACAAIAAAAEAAYAAAABAAAAAAAFAAYAAAABAAAAAAAGAAYAAAABAAAAAAAHAAYAAAABAAAAAAAIAAYAAAABAAAAAAAJAAYAAAABAAAAAAAKAAYAAAABAAAAAAALAAYAAAABAAAAAAAaAAYAAAABAAAAAAAbAAYAAAABAAAAAAAcAAYAAAABAAAAAAAdAAYAAAABAAAAAAAeAAYAAAABAAAAAAAfAAYAAAABAAAAAAAgAAYAAAABAAAAAAAAABAAAAAAAAMAAAABABAAAAAAAAMAAAACABAAAAAAAAMAAAADABAAAAAAAAMAAAAEABAAAAAAAAMAAAAFABAAAAAAAAMAAAAGABAAAAAAAAMAAAAHABAAAAAAAAMAAAAIABAAAAAAAAMAAAAJABAAAAAAAAMAAAAKABAAAAAAAAMAAAALABAAAAAAAAMAAAAMABAAAAAAAAMAAAAjABAAAAABAAEAAAAkABAAAAABAAEAAAAlABAAAAABAAEAAAAmABAAAAABAAEAAAAnABAAAAABAAEAAAAoABAAAAABAAEAAAApABAAAAABAAEAAAAqABAAAAABAAEAAAArABAAAAABAAEAAAAsABAAAAABAAEAAAAtABAAAAABAAEAAAAuABAAAAABAAEAAAAvABAAAAABAAEAAAA=")
+tile_set = ExtResource("2_e6cro")
+
+[node name="Entities" type="Node2D" parent="." unique_id=1611970115]
+
+[node name="PlayerSpawn" type="Marker2D" parent="Entities" unique_id=712812460 instance=ExtResource("3_16mnd")]
+position = Vector2(625, 0)
+script = ExtResource("4_lre16")
+kind = "player"
+
+[node name="Exit_0" type="Marker2D" parent="Entities" unique_id=740094675 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 175)
+script = ExtResource("4_lre16")
+kind = "exit"
+destination = "level1.txt"
+
+[node name="Exit_1" type="Marker2D" parent="Entities" unique_id=1667263365 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 200)
+script = ExtResource("4_lre16")
+kind = "exit"
+
+[node name="Exit_2" type="Marker2D" parent="Entities" unique_id=1406793798 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 225)
+script = ExtResource("4_lre16")
+kind = "exit"
+
+[node name="Exit_3" type="Marker2D" parent="Entities" unique_id=1883073210 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 250)
+script = ExtResource("4_lre16")
+kind = "exit"
+
+[node name="Exit_4" type="Marker2D" parent="Entities" unique_id=1965293571 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 275)
+script = ExtResource("4_lre16")
+kind = "exit"
+
+[node name="Exit_5" type="Marker2D" parent="Entities" unique_id=636803104 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 300)
+script = ExtResource("4_lre16")
+kind = "exit"
+
+[node name="Exit_6" type="Marker2D" parent="Entities" unique_id=1277134420 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 325)
+script = ExtResource("4_lre16")
+kind = "exit"
+
+[node name="Exit_7" type="Marker2D" parent="Entities" unique_id=957749196 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 350)
+script = ExtResource("4_lre16")
+kind = "exit"
+
+[node name="Exit_8" type="Marker2D" parent="Entities" unique_id=1132962438 instance=ExtResource("5_ylae3")]
+position = Vector2(0, 375)
+script = ExtResource("4_lre16")
+kind = "exit"
