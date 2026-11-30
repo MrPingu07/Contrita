@@ -71,9 +71,13 @@ SceneManager.change_scene("res://scenes/Game.tscn",
 ```
 
 ### LevelParser (autoload)
-`load_level(path) -> LevelData`. Mirrors `level_loader.c`:
-- measures grid size (max columns, non-empty rows)
-- parses `tileset`, `win`, `exit:N`, `moving:N` headers before the `---` line
+`load_level(path) -> LevelData`. Thin facade over `LevelCodec`:
+- `LevelCodec.parse()` decodes the `.txt` format (headers + tile grid) into
+  `LevelData` exactly like `level_loader.c`.
+- `LevelCodec.encode()` writes a `LevelData` back to canonical `.txt`; the
+  authoring tools use it so runtime loading and export share one format.
+- Recognized headers: `tileset`, `win`, `music`, `exit:N`, `moving:N`. Unknown
+  `key=value` headers are preserved in `LevelData.extra_headers`.
 - maps numpad tokens to sprite indices
 - turns `M` tiles into `MovingPlatform`s matched to `moving:N` by parse order
 - resolves moving paths (header offset + spawn position)
