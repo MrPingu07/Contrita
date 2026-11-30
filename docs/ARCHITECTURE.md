@@ -25,7 +25,7 @@ switching and immediate-mode drawing.
 .
 ├── assets/
 │   ├── levels/             # .txt levels (shipped, end-user format)
-│   └── tilesets/           # placeholder art (real tilesets later)
+│   └── tilesets/           # per-pack tiles/enemies/player/bullets atlases
 ├── levels_src/             # .tscn visual authoring scenes (dev format)
 ├── addons/level_editor/    # editor plugin + entity placement scenes
 ├── tools/                  # headless level converter CLI
@@ -91,7 +91,9 @@ SceneManager.change_scene("res://scenes/Game.tscn",
   editor previews (F6 on `levels_src/*.tscn`). Exported builds still use `.txt`.
 - `LevelCodec.encode()` writes a `LevelData` back to canonical `.txt`; the
   authoring tools use it so runtime loading and export share one format.
-- Recognized headers: `tileset`, `win`, `music`, `exit:N`, `moving:N`. Unknown
+- Recognized headers: `tileset` (alias `level`), `win`, `music`,
+  `enemy_tileset` (alias `enemies`), `player_tileset` (alias `player`),
+  `bullet_tileset` (alias `bullets`), `exit:N`, `moving:N`. Unknown
   `key=value` headers are preserved in `LevelData.extra_headers`.
 - maps numpad tokens to sprite indices
 - turns `M` tiles into `MovingPlatform`s matched to `moving:N` by parse order
@@ -295,11 +297,21 @@ PATROL → FREEZE (1s, gravity applies) → AGGRO → MEMORY (10s) → PATROL
 
 ## Rendering
 
-`Game._draw()` reproduces `game_render_world()` one-to-one:
-gray static tiles, green moving platforms, brown boxes, bullets as circles,
-sky-blue drops with SG/FA/FT labels, runners colored by AI state
-(yellow freeze / orange detected / purple memory / red patrol), white or black
-exit depending on `win=kill_all`, blue player.
+`Game._draw()` reproduces `game_render_world()` one-to-one. When a tileset
+pack is available, static tiles, moving platforms, runners, the player, and
+bullets are drawn from atlases; otherwise the original colored primitives are
+used as fallbacks. Boxes, drops, and exits remain primitives.
+
+Colors for the fallback/state rendering: gray static tiles, green moving
+platforms, brown boxes, bullets as circles, sky-blue drops with SG/FA/FT
+labels, runners colored by AI state (yellow freeze / orange detected / purple
+memory / red patrol), white or black exit depending on `win=kill_all`, blue
+player.
+
+Tileset packs live in `assets/tilesets/<name>/` (`tiles.png`, `enemies.png`,
+`player.png`, `bullets.png`) and are selected by the level headers, defaulting
+to the level `tileset` pack and then to `assets/tilesets/default/`. See
+`docs/LEVEL_AUTHORING.md` for the full header and atlas conventions.
 
 `GameOverlay` draws the HUD (`WEAPON: ...` at 20,20 and the controls hint at
 20,450) and the pause canvas (75% of the screen, same options and sizes as C).
@@ -310,6 +322,9 @@ exit depending on `win=kill_all`, blue player.
 
 ```
 tileset=forest
+enemy_tileset=forest
+player_tileset=forest
+bullet_tileset=forest
 win=kill_all
 exit:0=level2.txt
 moving:0=-30,0,3,0.5,1,9

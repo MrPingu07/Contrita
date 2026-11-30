@@ -25,7 +25,11 @@ const SPRITE_TO_TOKEN := {
 }
 
 const ENTITY_TOKENS := ["P", "R", "B", "E", "M"]
-const KNOWN_HEADER_PREFIXES := ["tileset", "win", "music", "exit:", "moving:"]
+const KNOWN_HEADER_PREFIXES := [
+	"tileset", "level", "win", "music",
+	"enemy_tileset", "enemies", "player_tileset", "player",
+	"bullet_tileset", "bullets", "exit:", "moving:",
+]
 
 
 static func parse(path: String) -> LevelData:
@@ -80,12 +84,18 @@ static func parse(path: String) -> LevelData:
 		var key := line.substr(0, eq_pos)
 		var value := line.substr(eq_pos + 1)
 
-		if key == "tileset":
+		if key == "tileset" or key == "level":
 			data.tileset = value
 		elif key == "win":
 			data.win_condition = value
 		elif key == "music":
 			data.music = value
+		elif key == "enemy_tileset" or key == "enemies":
+			data.enemy_tileset = value
+		elif key == "player_tileset" or key == "player":
+			data.player_tileset = value
+		elif key == "bullet_tileset" or key == "bullets":
+			data.bullet_tileset = value
 		elif key.begins_with("exit:"):
 			var idx := int(key.substr(5))
 			if idx >= 0 and idx < Defines.MAX_EXITS:
@@ -237,6 +247,12 @@ static func encode(data: LevelData) -> String:
 		out.append("win=%s" % data.win_condition)
 	if not data.music.is_empty():
 		out.append("music=%s" % data.music)
+	if not data.enemy_tileset.is_empty():
+		out.append("enemy_tileset=%s" % data.enemy_tileset)
+	if not data.player_tileset.is_empty():
+		out.append("player_tileset=%s" % data.player_tileset)
+	if not data.bullet_tileset.is_empty():
+		out.append("bullet_tileset=%s" % data.bullet_tileset)
 
 	var extra_keys: Array = data.extra_headers.keys()
 	extra_keys.sort()

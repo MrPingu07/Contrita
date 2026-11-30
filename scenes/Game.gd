@@ -13,6 +13,12 @@ var tileset: String = ""
 var win_condition: String = ""
 var kill_count: int = 0
 
+# Resolved per-level sprite atlases (null = fall back to primitives).
+var level_texture: Texture2D = null
+var enemy_texture: Texture2D = null
+var player_texture: Texture2D = null
+var bullet_texture: Texture2D = null
+
 var player: Player = null
 var runners: Array[Runner] = []
 var boxes: Array[Box] = []
@@ -90,6 +96,7 @@ func load_level(level_path: String) -> void:
 	level_height = data.level_height
 	tileset = data.tileset
 	win_condition = data.win_condition
+	_resolve_tilesets(data)
 
 	platforms.assign(data.platforms)
 	static_platform_rects.clear()
@@ -132,6 +139,19 @@ func load_level(level_path: String) -> void:
 	GameData.kill_count = 0
 	_loaded = true
 	queue_redraw()
+
+
+func _resolve_tilesets(data: LevelData) -> void:
+	var enemy_pack: String = data.enemy_tileset if not data.enemy_tileset.is_empty() else data.tileset
+	var player_pack: String = data.player_tileset if not data.player_tileset.is_empty() else data.tileset
+	if not GameData.allow_level_player_sprites:
+		player_pack = GameData.global_player_tileset
+	var bullet_pack: String = data.bullet_tileset if not data.bullet_tileset.is_empty() else data.tileset
+
+	level_texture = Assets.role_texture(data.tileset, "tiles")
+	enemy_texture = Assets.role_texture(enemy_pack, "enemies")
+	player_texture = Assets.role_texture(player_pack, "player")
+	bullet_texture = Assets.role_texture(bullet_pack, "bullets")
 
 
 func _screen_size() -> Vector2:
@@ -420,10 +440,12 @@ func _draw() -> void:
 		return
 
 	for tile in platforms:
-		draw_rect(tile.rect, Color.GRAY)
+		if not _draw_tile(tile.rect, tile.sprite_index):
+			draw_rect(tile.rect, Color.GRAY)
 
 	for mp in moving_platforms:
-		draw_rect(mp.rect, Color.GREEN)
+		if not _draw_tile(mp.rect, mp.sprite_index):
+			draw_rect(mp.rect, Color.GREEN)
 
 	for box in boxes:
 		if box.is_broken:
@@ -431,7 +453,7 @@ func _draw() -> void:
 		draw_rect(box.rect, Color(0.6, 0.4, 0.2))
 		draw_rect(box.rect, Color(0.35, 0.2, 0.05), false, 2.0)
 
-	Bullet.render_all(self, bullets)
+	Bullet.render_all(self, bullets, bullet_texture)
 	Drop.render_all(self, drops)
 
 	var viewport_rect: Rect2 = camera.get_viewport()
@@ -452,17 +474,21 @@ func _draw() -> void:
 
 
 func _draw_player() -> void:
+	var rect: Rect2
+	var frame := 0
 	if player.is_crouching:
-		draw_rect(Rect2(
+		rect = Rect2(
 			player.x - Defines.TILE_SIZE * 0.125,
 			player.y + Defines.TILE_SIZE * 0.5,
 			Defines.TILE_SIZE * 1.25,
 			Defines.TILE_SIZE * 0.5
-		), Color.BLUE)
+		)
+		frame = 1
 	else:
-		draw_rect(Rect2(
-			player.x, player.y, Defines.TILE_SIZE, Defines.TILE_SIZE
-		), Color.BLUE)
+		rect = Rect2(player.x, player.y, Defines.TILE_SIZE, Defines.TILE_SIZE)
+
+	if not _draw_frame(player_texture, rect, frame, 2, player.facing < 0):
+		draw_rect(rect, Color.BLUE)
 
 
 func _draw_runner(runner: Runner) -> void:
@@ -470,14 +496,61 @@ func _draw_runner(runner: Runner) -> void:
 		return
 
 	var body_color := Color.RED
+	var frame := 0
 	if runner.detect_timer > 0.0:
 		body_color = Color.YELLOW
+		frame = 1
 	elif runner.player_detected:
 		body_color = Color.ORANGE
+		frame = 2
 	elif runner.has_memory:
 		body_color = Color.PURPLE
+		frame = 3
 
-	draw_rect(runner.rect, body_color)
+	if not _draw_frame(enemy_texture, runner.rect, frame, 4, runner.facing < 0):
+		draw_rect(runner.rect, body_color)
+
+
+func _draw_tile(rect: Rect2, index: int) -> bool:
+	if level_texture == null:
+		return false
+	var idx := clampi(index, 0, 9)
+	var region := Rect2(
+		Vector2(float(idx % 3), float(idx / 3)) * Defines.TILE_SIZE,
+		Vector2(Defines.TILE_SIZE, Defines.TILE_SIZE)
+	)
+	draw_texture_rect_region(level_texture, rect, region)
+	return true
+
+
+func _draw_frame(
+	texture: Texture2D,
+	rect: Rect2,
+	index: int,
+	columns: int,
+	flip_x: bool = false
+) -> bool:
+	if texture == null:
+		return false
+	var cell := Defines.TILE_SIZE
+	var cols: int = maxi(1, int(texture.get_width() / cell))
+	var rows: int = maxi(1, int(texture.get_height() / cell))
+	var idx := clampi(index, 0, cols * rows - 1)
+	var region := Rect2(
+		Vector2(float(idx % cols), float(idx / cols)) * cell,
+		Vector2(cell, cell)
+	)
+	if flip_x:
+		draw_set_transform(
+			Vector2(rect.position.x + rect.size.x, rect.position.y),
+			0.0,
+			Vector2(-1.0, 1.0)
+		)
+		draw_texture_rect_region(texture, Rect2(Vector2.ZERO, rect.size), region)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	else:
+		draw_texture_rect_region(texture, rect, region)
+	return true
 
 
 func draw_overlay(canvas: Control) -> void:

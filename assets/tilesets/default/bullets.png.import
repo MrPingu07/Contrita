@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4c1ud6nmrpbb"
-path="res://.godot/imported/_editor_placeholder.png-469e8ba93a066599681c4d5d3a3d550b.ctex"
+uid="uid://e311aoc2vd6o"
+path="res://.godot/imported/bullets.png-b16383d1ffcd545327848371bb41bfe6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/_editor_placeholder.png"
-dest_files=["res://.godot/imported/_editor_placeholder.png-469e8ba93a066599681c4d5d3a3d550b.ctex"]
+source_file="res://assets/tilesets/default/bullets.png"
+dest_files=["res://.godot/imported/bullets.png-b16383d1ffcd545327848371bb41bfe6.ctex"]
 
 [params]
 

@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SceneManager="*res://autoloads/SceneManager.gd"
+Assets="*res://autoloads/AssetLibrary.gd"
 LevelParser="*res://autoloads/LevelParser.gd"
 ResolutionManager="*res://autoloads/ResolutionManager.gd"
 GameData="*res://autoloads/GameData.gd"
@@ -26,6 +27,10 @@ GameData="*res://autoloads/GameData.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/level_editor/plugin.cfg")
 
 [input]
 
@@ -227,7 +232,3 @@ aim_right={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/level_editor/plugin.cfg")

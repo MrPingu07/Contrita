@@ -22,6 +22,16 @@ Both are committed. The `.tscn` is the development source; `.txt` is generated
 for shipping. See [`docs/LEVEL_AUTHORING.md`](docs/LEVEL_AUTHORING.md) for the
 scene structure, entity markers, editor dock, and conversion commands.
 
+## Sprite packs and music
+
+Levels select sprite packs with headers such as `tileset=forest`,
+`enemy_tileset=forest`, `player_tileset=forest`, and `bullet_tileset=forest`.
+Packs live in `assets/tilesets/<name>/` with `tiles.png`, `enemies.png`,
+`player.png`, and `bullets.png`. Missing packs gracefully fall back to
+`assets/tilesets/default/`, and finally to the original colored primitives.
+The main menu setting **Allow levels to overwrite player sprites** controls
+whether a level's `player_tileset` is used.
+
 ```bash
 # Rebuild authored scenes from TXT
 godot --headless --path . --script res://tools/level_cli.gd -- import-all

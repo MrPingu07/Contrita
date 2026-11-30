@@ -1,9 +1,8 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://cmu71ve8fx813"]
 
-[ext_resource type="Script" path="res://scripts/level_source.gd" id="1_63vud"]
-[ext_resource type="TileSet" path="res://resources/level_tileset.tres" id="2_k42yk"]
+[ext_resource type="Script" uid="uid://chonmcstx6r1u" path="res://scripts/level_source.gd" id="1_63vud"]
+[ext_resource type="TileSet" uid="uid://bib4k54pobl2p" path="res://resources/level_tileset.tres" id="2_k42yk"]
 [ext_resource type="PackedScene" path="res://addons/level_editor/entities/player_spawn.tscn" id="3_qpd32"]
-[ext_resource type="Script" path="res://scripts/level_entity.gd" id="4_bh327"]
 [ext_resource type="PackedScene" path="res://addons/level_editor/entities/runner_spawn.tscn" id="5_ofv0v"]
 [ext_resource type="PackedScene" path="res://addons/level_editor/entities/exit_spawn.tscn" id="6_t3ra8"]
 [ext_resource type="PackedScene" path="res://addons/level_editor/entities/moving_platform_spawn.tscn" id="7_iyq1j"]
@@ -20,184 +19,122 @@ tile_set = ExtResource("2_k42yk")
 
 [node name="Entities" type="Node2D" parent="." unique_id=57111903]
 
-[node name="PlayerSpawn" type="Marker2D" parent="Entities" unique_id=354904736 instance=ExtResource("3_qpd32")]
+[node name="PlayerSpawn" parent="Entities" unique_id=354904736 instance=ExtResource("3_qpd32")]
 position = Vector2(475, 275)
-script = ExtResource("4_bh327")
-kind = "player"
 
-[node name="Runner_0" type="Marker2D" parent="Entities" unique_id=1491188639 instance=ExtResource("5_ofv0v")]
-script = ExtResource("4_bh327")
+[node name="Runner_0" parent="Entities" unique_id=1491188639 instance=ExtResource("5_ofv0v")]
 
-[node name="Runner_1" type="Marker2D" parent="Entities" unique_id=828593353 instance=ExtResource("5_ofv0v")]
+[node name="Runner_1" parent="Entities" unique_id=828593353 instance=ExtResource("5_ofv0v")]
 position = Vector2(925, 0)
-script = ExtResource("4_bh327")
 
-[node name="Runner_2" type="Marker2D" parent="Entities" unique_id=2092124722 instance=ExtResource("5_ofv0v")]
+[node name="Runner_2" parent="Entities" unique_id=2092124722 instance=ExtResource("5_ofv0v")]
 position = Vector2(1175, 0)
-script = ExtResource("4_bh327")
 
-[node name="Runner_3" type="Marker2D" parent="Entities" unique_id=126859676 instance=ExtResource("5_ofv0v")]
+[node name="Runner_3" parent="Entities" unique_id=126859676 instance=ExtResource("5_ofv0v")]
 position = Vector2(425, 25)
-script = ExtResource("4_bh327")
 
-[node name="Runner_4" type="Marker2D" parent="Entities" unique_id=366053519 instance=ExtResource("5_ofv0v")]
+[node name="Runner_4" parent="Entities" unique_id=366053519 instance=ExtResource("5_ofv0v")]
 position = Vector2(0, 75)
-script = ExtResource("4_bh327")
 
-[node name="Runner_5" type="Marker2D" parent="Entities" unique_id=1605075090 instance=ExtResource("5_ofv0v")]
+[node name="Runner_5" parent="Entities" unique_id=1605075090 instance=ExtResource("5_ofv0v")]
 position = Vector2(1175, 75)
-script = ExtResource("4_bh327")
 
-[node name="Runner_6" type="Marker2D" parent="Entities" unique_id=141932188 instance=ExtResource("5_ofv0v")]
+[node name="Runner_6" parent="Entities" unique_id=141932188 instance=ExtResource("5_ofv0v")]
 position = Vector2(425, 100)
-script = ExtResource("4_bh327")
 
-[node name="Runner_7" type="Marker2D" parent="Entities" unique_id=457534320 instance=ExtResource("5_ofv0v")]
+[node name="Runner_7" parent="Entities" unique_id=457534320 instance=ExtResource("5_ofv0v")]
 position = Vector2(175, 125)
-script = ExtResource("4_bh327")
 
-[node name="Runner_8" type="Marker2D" parent="Entities" unique_id=1144281197 instance=ExtResource("5_ofv0v")]
+[node name="Runner_8" parent="Entities" unique_id=1144281197 instance=ExtResource("5_ofv0v")]
 position = Vector2(0, 175)
-script = ExtResource("4_bh327")
 
-[node name="Runner_9" type="Marker2D" parent="Entities" unique_id=1462827325 instance=ExtResource("5_ofv0v")]
+[node name="Runner_9" parent="Entities" unique_id=1462827325 instance=ExtResource("5_ofv0v")]
 position = Vector2(1175, 175)
-script = ExtResource("4_bh327")
 
-[node name="Runner_10" type="Marker2D" parent="Entities" unique_id=1833776503 instance=ExtResource("5_ofv0v")]
+[node name="Runner_10" parent="Entities" unique_id=1833776503 instance=ExtResource("5_ofv0v")]
 position = Vector2(0, 300)
-script = ExtResource("4_bh327")
 
-[node name="Runner_11" type="Marker2D" parent="Entities" unique_id=1240512591 instance=ExtResource("5_ofv0v")]
+[node name="Runner_11" parent="Entities" unique_id=1240512591 instance=ExtResource("5_ofv0v")]
 position = Vector2(1175, 300)
-script = ExtResource("4_bh327")
 
-[node name="Runner_12" type="Marker2D" parent="Entities" unique_id=223085406 instance=ExtResource("5_ofv0v")]
-position = Vector2(850, 350)
-script = ExtResource("4_bh327")
+[node name="Runner_12" parent="Entities" unique_id=223085406 instance=ExtResource("5_ofv0v")]
+position = Vector2(925, 325)
 
-[node name="Exit_0" type="Marker2D" parent="Entities" unique_id=1476802816 instance=ExtResource("6_t3ra8")]
+[node name="Exit_0" parent="Entities" unique_id=1476802816 instance=ExtResource("6_t3ra8")]
 position = Vector2(825, 350)
-script = ExtResource("4_bh327")
-kind = "exit"
 destination = "level2.txt"
 
-[node name="MovingPlatform_0" type="Marker2D" parent="Entities" unique_id=1645627436 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_0" parent="Entities" unique_id=1645627436 instance=ExtResource("7_iyq1j")]
 position = Vector2(900, 75)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
-offset_tiles = Vector2i(-30, 0)
 
-[node name="MovingPlatform_1" type="Marker2D" parent="Entities" unique_id=2051722129 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_1" parent="Entities" unique_id=2051722129 instance=ExtResource("7_iyq1j")]
 position = Vector2(925, 75)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
-offset_tiles = Vector2i(-30, 0)
 
-[node name="MovingPlatform_2" type="Marker2D" parent="Entities" unique_id=460274373 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_2" parent="Entities" unique_id=460274373 instance=ExtResource("7_iyq1j")]
 position = Vector2(950, 75)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
-offset_tiles = Vector2i(-30, 0)
 
-[node name="MovingPlatform_3" type="Marker2D" parent="Entities" unique_id=1652594259 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_3" parent="Entities" unique_id=1652594259 instance=ExtResource("7_iyq1j")]
 position = Vector2(975, 75)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
-offset_tiles = Vector2i(-30, 0)
 
-[node name="MovingPlatform_4" type="Marker2D" parent="Entities" unique_id=5161228 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_4" parent="Entities" unique_id=5161228 instance=ExtResource("7_iyq1j")]
 position = Vector2(1000, 75)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
-offset_tiles = Vector2i(-30, 0)
 
-[node name="MovingPlatform_5" type="Marker2D" parent="Entities" unique_id=1128609807 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_5" parent="Entities" unique_id=1128609807 instance=ExtResource("7_iyq1j")]
 position = Vector2(125, 150)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(30, 0)
 
-[node name="MovingPlatform_6" type="Marker2D" parent="Entities" unique_id=652922292 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_6" parent="Entities" unique_id=652922292 instance=ExtResource("7_iyq1j")]
 position = Vector2(150, 150)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(30, 0)
 
-[node name="MovingPlatform_7" type="Marker2D" parent="Entities" unique_id=528772445 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_7" parent="Entities" unique_id=528772445 instance=ExtResource("7_iyq1j")]
 position = Vector2(175, 150)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(30, 0)
 
-[node name="MovingPlatform_8" type="Marker2D" parent="Entities" unique_id=2058216067 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_8" parent="Entities" unique_id=2058216067 instance=ExtResource("7_iyq1j")]
 position = Vector2(200, 150)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(30, 0)
 
-[node name="MovingPlatform_9" type="Marker2D" parent="Entities" unique_id=1928693717 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_9" parent="Entities" unique_id=1928693717 instance=ExtResource("7_iyq1j")]
 position = Vector2(225, 150)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(30, 0)
 
-[node name="MovingPlatform_10" type="Marker2D" parent="Entities" unique_id=761174733 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_10" parent="Entities" unique_id=761174733 instance=ExtResource("7_iyq1j")]
 position = Vector2(125, 250)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_11" type="Marker2D" parent="Entities" unique_id=389015922 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_11" parent="Entities" unique_id=389015922 instance=ExtResource("7_iyq1j")]
 position = Vector2(150, 250)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_12" type="Marker2D" parent="Entities" unique_id=1439144751 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_12" parent="Entities" unique_id=1439144751 instance=ExtResource("7_iyq1j")]
 position = Vector2(175, 250)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_13" type="Marker2D" parent="Entities" unique_id=1085326207 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_13" parent="Entities" unique_id=1085326207 instance=ExtResource("7_iyq1j")]
 position = Vector2(200, 250)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_14" type="Marker2D" parent="Entities" unique_id=1884469352 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_14" parent="Entities" unique_id=1884469352 instance=ExtResource("7_iyq1j")]
 position = Vector2(225, 250)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_15" type="Marker2D" parent="Entities" unique_id=1528460767 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_15" parent="Entities" unique_id=1528460767 instance=ExtResource("7_iyq1j")]
 position = Vector2(875, 275)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_16" type="Marker2D" parent="Entities" unique_id=1720491455 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_16" parent="Entities" unique_id=1720491455 instance=ExtResource("7_iyq1j")]
 position = Vector2(900, 275)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_17" type="Marker2D" parent="Entities" unique_id=1606241938 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_17" parent="Entities" unique_id=1606241938 instance=ExtResource("7_iyq1j")]
 position = Vector2(925, 275)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_18" type="Marker2D" parent="Entities" unique_id=1597696349 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_18" parent="Entities" unique_id=1597696349 instance=ExtResource("7_iyq1j")]
 position = Vector2(950, 275)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)
 
-[node name="MovingPlatform_19" type="Marker2D" parent="Entities" unique_id=758192728 instance=ExtResource("7_iyq1j")]
+[node name="MovingPlatform_19" parent="Entities" unique_id=758192728 instance=ExtResource("7_iyq1j")]
 position = Vector2(975, 275)
-script = ExtResource("4_bh327")
-kind = "moving_platform"
 offset_tiles = Vector2i(0, -8)

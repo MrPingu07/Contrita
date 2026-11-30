@@ -99,7 +99,8 @@ func fire(origin: Vector2, aim_dir: Vector2, bullets: Array) -> void:
 				Defines.TILE_SIZE * 0.1,
 				34.0,
 				2.0,
-				Color.YELLOW
+				Color.YELLOW,
+				type
 			)
 
 		Type.FULLAUTO:
@@ -112,7 +113,7 @@ func fire(origin: Vector2, aim_dir: Vector2, bullets: Array) -> void:
 				aim_dir.y * Defines.TILE_SIZE * 13.75 + (roll if aim_dir.x != 0.0 else 0.0)
 			)
 			Bullet.spawn_bullet(
-				bullets, origin, vel, Defines.TILE_SIZE * 0.1, 10.0, 1.5, Color.ORANGE
+				bullets, origin, vel, Defines.TILE_SIZE * 0.1, 10.0, 1.5, Color.ORANGE, type
 			)
 
 		Type.SHOTGUN:
@@ -125,7 +126,7 @@ func fire(origin: Vector2, aim_dir: Vector2, bullets: Array) -> void:
 					(aim_dir.y + perp.y * s) * base_speed
 				)
 				Bullet.spawn_bullet(
-					bullets, origin, vel, Defines.TILE_SIZE * 0.1, 15.0, 0.5, Color.GOLD
+					bullets, origin, vel, Defines.TILE_SIZE * 0.1, 15.0, 0.5, Color.GOLD, type
 				)
 
 		Type.FLAMETHROWER:
@@ -143,7 +144,7 @@ func fire(origin: Vector2, aim_dir: Vector2, bullets: Array) -> void:
 				aim_dir.y * speed + perp.y * spread
 			)
 			var size: float = Defines.TILE_SIZE * float(randi_range(15, 35)) * 0.01
-			Bullet.spawn_bullet(bullets, origin, vel, size, 5.0, 0.8, Color.RED)
+			Bullet.spawn_bullet(bullets, origin, vel, size, 5.0, 0.8, Color.RED, type)
 
 		_:
 			pass

@@ -1,9 +1,10 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bib4k54pobl2p"]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/_editor_placeholder.png" id="1_3x3s4"]
+[ext_resource type="Texture2D" uid="uid://bpda5sf25w5q1" path="res://assets/tilesets/default/tiles.png" id="1_3x3s4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xxelh"]
 texture = ExtResource("1_3x3s4")
+texture_region_size = Vector2i(25, 25)
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0

@@ -37,6 +37,9 @@ static func extract(root: Node) -> LevelData:
 	data.tileset = str(root.get("tileset")) if root.get("tileset") != null else ""
 	data.win_condition = str(root.get("win_condition")) if root.get("win_condition") != null else ""
 	data.music = str(root.get("music")) if root.get("music") != null else ""
+	data.enemy_tileset = str(root.get("enemy_tileset")) if root.get("enemy_tileset") != null else ""
+	data.player_tileset = str(root.get("player_tileset")) if root.get("player_tileset") != null else ""
+	data.bullet_tileset = str(root.get("bullet_tileset")) if root.get("bullet_tileset") != null else ""
 	var extras = root.get("extra_headers")
 	if extras is Dictionary:
 		data.extra_headers = (extras as Dictionary).duplicate(true)
@@ -123,6 +126,9 @@ static func build_scene(data: LevelData, level_name: String = "Level") -> Node2D
 	root.set("tileset", data.tileset)
 	root.set("win_condition", data.win_condition)
 	root.set("music", data.music)
+	root.set("enemy_tileset", data.enemy_tileset)
+	root.set("player_tileset", data.player_tileset)
+	root.set("bullet_tileset", data.bullet_tileset)
 	root.set("grid_size", Vector2i(
 		int(data.level_width / TILE), int(data.level_height / TILE)
 	))

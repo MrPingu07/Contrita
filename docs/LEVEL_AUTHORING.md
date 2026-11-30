@@ -33,18 +33,50 @@ level1 (LevelSource)                 # scripts/level_source.gd
 
 - Grid cells are `25 × 25` px (`Defines.TILE_SIZE`), matching runtime world
   coordinates 1:1.
-- `LevelSource` exports `tileset`, `win_condition`, `music`, `grid_size`, and
-  `extra_headers`.
+- `LevelSource` exports `tileset`, `win_condition`, `music`, `enemy_tileset`,
+  `player_tileset`, `bullet_tileset`, `grid_size`, and `extra_headers`.
 - `grid_size` may be left at `(0, 0)` to derive the size from used cells.
   Set it explicitly when the level intentionally has empty trailing rows or
   columns.
 - Entity scenes live in `addons/level_editor/entities/` and are editor-only.
   They are never instantiated by the game.
 
-### Tile atlas layout
+### Tileset packs
 
-`resources/level_tileset.tres` uses a 3×4 atlas. Atlas cell `(column, row)`
-maps to spritesheet index `row * 3 + column`, following the C loader:
+Each role resolves to a folder under `assets/tilesets/<name>/`:
+
+```
+assets/tilesets/<pack>/
+  tiles.png     level tiles (3×4 atlas, 25px cells)
+  enemies.png   enemy frames (one row)
+  player.png    player frames (one row)
+  bullets.png   bullet frames (one row)
+```
+
+Level headers select the packs:
+
+```
+tileset=<pack>          # level tiles; also accepts level=<pack>
+enemy_tileset=<pack>    # also accepts enemies=<pack>
+player_tileset=<pack>   # also accepts player=<pack>
+bullet_tileset=<pack>   # also accepts bullets=<pack>
+```
+
+- `enemy_tileset`, `player_tileset`, and `bullet_tileset` default to `tileset`.
+- A missing pack or role falls back to `assets/tilesets/default/`.
+- `tileset=forest` also accepts a single file `assets/tilesets/forest.png` for
+  the level tiles.
+- A name ending in `.png` is treated as a direct path relative to
+  `assets/tilesets/` (for example `enemy_tileset=forest/enemies.png`).
+
+The default pack is committed as placeholder art so the whole pipeline can be
+exercised before real assets exist. Replace the PNGs in place; the loader is
+name-driven and needs no code changes.
+
+### Atlas layouts
+
+Level tiles (`tiles.png`) are a 3×4 atlas. Atlas cell `(column, row)` maps to
+spritesheet index `row * 3 + column`, following the C loader:
 
 ```
 index:  0 1 2      token:  7 8 9
@@ -53,10 +85,27 @@ index:  0 1 2      token:  7 8 9
         9 - -              =  - -
 ```
 
-`assets/tilesets/_editor_placeholder.png` is a generated placeholder so the
-editor is usable before real art exists. Replace the texture inside
-`level_tileset.tres` when a real tileset is available; the index mapping does
-not change.
+Entity sheets use one row of 25×25 frames:
+
+- `enemies.png`: frame 0 patrol, 1 alert, 2 aggro, 3 memory.
+- `player.png`: frame 0 idle, 1 crouch.
+- `bullets.png`: frame index matches the weapon type (semi-auto, shotgun,
+  full-auto, flamethrower).
+
+The editor's `resources/level_tileset.tres` points at
+`assets/tilesets/default/tiles.png` so the TileMap painter uses the same atlas
+as the game.
+
+### Player sprite override setting
+
+**Main menu → Settings → “Allow levels to overwrite player sprites”**:
+
+- **ON** — `player_tileset` from the level is used.
+- **OFF** — the level's player sheet is ignored and
+  `GameData.global_player_tileset` is used (currently empty, so the default
+  pack is used).
+
+The setting is persisted in `user://settings.cfg`.
 
 ## Conversion rules
 
@@ -67,8 +116,9 @@ not change.
 - `moving:N` headers are emitted in row-major order of their `M` cells, which
   matches the loader's parse-order contract.
 - Moving platform offsets are stored as signed tile offsets from the spawn.
-- Headers are written in a stable order: `tileset`, `win`, `music`, extra
-  headers, `exit:N`, `moving:N`, then `---`.
+- Headers are written in a stable order: `tileset`, `win`, `music`,
+  `enemy_tileset`, `player_tileset`, `bullet_tileset`, extra headers, `exit:N`,
+  `moving:N`, then `---`.
 - Unknown headers are preserved in `LevelSource.extra_headers`.
 
 ## Commands

@@ -7,7 +7,11 @@ extends Control
 enum MenuState { MENU_MAIN, MENU_SETTINGS, MENU_RESOLUTION }
 
 const MAIN_ITEMS: Array[String] = ["Level Select", "Settings"]
-const SETTINGS_ITEMS: Array[String] = ["Resolution", "Return"]
+const SETTINGS_ITEMS: Array[String] = [
+	"Allow levels to overwrite player sprites",
+	"Resolution",
+	"Return",
+]
 
 var state: int = MenuState.MENU_MAIN
 var main_cursor: int = 0
@@ -63,10 +67,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				) % SETTINGS_ITEMS.size()
 			elif key == KEY_ESCAPE:
 				state = MenuState.MENU_MAIN
-			elif is_enter:
+			elif is_enter or key == KEY_LEFT or key == KEY_RIGHT or key == KEY_SPACE:
 				if settings_cursor == 0:
+					GameData.allow_level_player_sprites = (
+						not GameData.allow_level_player_sprites
+					)
+					GameData.save_settings()
+				elif settings_cursor == 1 and is_enter:
 					state = MenuState.MENU_RESOLUTION
-				else:
+				elif settings_cursor == 2 and is_enter:
 					state = MenuState.MENU_MAIN
 
 		MenuState.MENU_RESOLUTION:
@@ -105,7 +114,7 @@ func _draw() -> void:
 		MenuState.MENU_MAIN:
 			_draw_menu("PROTOTYPE", MAIN_ITEMS, main_cursor, 260.0, screen)
 		MenuState.MENU_SETTINGS:
-			_draw_menu("SETTINGS", SETTINGS_ITEMS, settings_cursor, 260.0, screen)
+			_draw_settings(screen)
 		MenuState.MENU_RESOLUTION:
 			_draw_resolution(screen)
 
@@ -158,6 +167,26 @@ func _draw_menu(
 			prefix + items[i],
 			_s(start_y + 60.0 + i * 36.0), _fs(20), color, screen
 		)
+
+
+func _draw_settings(screen: Vector2) -> void:
+	_centered("SETTINGS", _s(260.0), _fs(30), Color(0.96, 0.96, 0.96), screen)
+
+	for i in range(SETTINGS_ITEMS.size()):
+		var label: String = SETTINGS_ITEMS[i]
+		if i == 0:
+			label += ": " + ("ON" if GameData.allow_level_player_sprites else "OFF")
+		var color: Color = Color.YELLOW if i == settings_cursor else Color.GRAY
+		var prefix: String = "> " if i == settings_cursor else "  "
+		_centered(
+			prefix + label,
+			_s(320.0 + i * 36.0), _fs(20), color, screen
+		)
+
+	_centered(
+		"LEFT/RIGHT or ENTER: toggle   ESC: back",
+		_s(620.0), _fs(14), Color.DARK_GRAY, screen
+	)
 
 
 func _draw_resolution(screen: Vector2) -> void:
