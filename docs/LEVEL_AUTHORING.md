@@ -77,7 +77,7 @@ name-driven and needs no code changes.
 ### Atlas layouts
 
 Level tiles (`tiles.png`) are a 14×5 atlas: five materials, each with nine
-directional variants, one isolated tile, and four corner tiles. Atlas cell
+directional variants, one isolated tile, and four U-shaped tiles. Atlas cell
 `(column, row)` maps to spritesheet index `row * 14 + column`.
 
 ```
@@ -89,9 +89,9 @@ material 4:  G H I J K L N O Q  S   { } < >
 ```
 
 Columns 0–8 follow the original numpad order `7 8 9 / 4 5 6 / 1 2 3`, column
-9 is the material's isolated tile, and columns 10–13 are the top-left,
-top-right, bottom-left, and bottom-right corner tiles. The first row keeps the
-original ten token meanings, so existing `.txt` levels remain valid.
+9 is the material's isolated tile, and columns 10–13 are U-shaped tiles opening
+left, right, down, and up. The first row keeps the original ten token meanings,
+so existing `.txt` levels remain valid.
 
 Entity sheets use one row of 25×25 frames:
 

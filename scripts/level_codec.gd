@@ -8,8 +8,8 @@ extends RefCounted
 ## implementation.
 
 ## 70 tiles: five materials, each with nine directional variants (numpad
-## order 7 8 9 / 4 5 6 / 1 2 3), one isolated tile, and four corners
-## (top-left, top-right, bottom-left, bottom-right).
+## order 7 8 9 / 4 5 6 / 1 2 3), one isolated tile, and four U-shaped tiles
+## (open left, right, down, up).
 const TILE_COLUMNS := 14
 const TILE_ROWS := 5
 const TILE_TOKENS := [
