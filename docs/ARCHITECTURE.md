@@ -96,7 +96,7 @@ SceneManager.change_scene("res://scenes/Game.tscn",
   `bullet_tileset` (alias `bullets`), `background1`..`background5`, `exit:N`,
   `moving:N`. Unknown `key=value` headers are preserved in
   `LevelData.extra_headers`.
-- maps the 50-entry material token table to sprite indices
+- maps the 70-entry material token table to sprite indices
 - turns `M` tiles into `MovingPlatform`s matched to `moving:N` by parse order
 - resolves moving paths (header offset + spawn position)
 - computes exposed `wall_left` / `wall_right` per tile
@@ -349,7 +349,8 @@ moving:0=-30,0,3,0.5,1,9
 | `P`   | Player spawn |
 | `1-9` | Solid tile (material 0, numpad variants) |
 | `a-i, k-s, u-z, A,C,D,G,H,I,J,K,L,N,O,Q` | Solid tiles (materials 1–4) |
-| `=, j, t, F, S` | Isolated tile, one per material |
+| `T-Z, 0, +, *, /, (, ), [, ], {, }, <` | Solid tiles (materials 5–6) |
+| `=, j, t, F, S, -, >` | Isolated tile, one per material |
 | `=`   | Isolated tile |
 | `B`   | Destructible box |
 | `R`   | Runner |

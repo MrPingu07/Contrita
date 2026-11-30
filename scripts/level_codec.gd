@@ -7,16 +7,18 @@ extends RefCounted
 ## here so the runtime loader and the level authoring tools share one
 ## implementation.
 
-## 50 tiles: five materials, each with nine directional variants (in numpad
+## 70 tiles: seven materials, each with nine directional variants (in numpad
 ## order 7 8 9 / 4 5 6 / 1 2 3) plus one isolated tile at column 9.
 const TILE_COLUMNS := 10
-const TILE_ROWS := 5
+const TILE_ROWS := 7
 const TILE_TOKENS := [
 	"7", "8", "9", "4", "5", "6", "1", "2", "3", "=",
 	"a", "b", "c", "d", "e", "f", "g", "h", "i", "j",
 	"k", "l", "m", "n", "o", "p", "q", "r", "s", "t",
 	"u", "v", "w", "x", "y", "z", "A", "C", "D", "F",
 	"G", "H", "I", "J", "K", "L", "N", "O", "Q", "S",
+	"T", "U", "V", "W", "X", "Y", "Z", "0", "+", "-",
+	"*", "/", "(", ")", "[", "]", "{", "}", "<", ">",
 ]
 
 static var _token_map: Dictionary = {}
