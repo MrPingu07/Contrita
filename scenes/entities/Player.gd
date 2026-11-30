@@ -38,6 +38,9 @@ var push_engaged: bool = false
 # Combat & inventory system
 var inventory: Array[Weapon] = []
 var current_slot: int = 0
+# Set for one frame when a shot leaves the weapon. Used by the animation layer.
+var fired_this_frame: bool = false
+var last_fire_type: int = Weapon.Type.SEMIAUTO
 
 # Unit diagonal for aim vectors. The C engine returned (1, -1) etc. without
 # normalizing, so diagonal shots travelled sqrt(2) faster than straight ones.
@@ -76,6 +79,7 @@ func respawn() -> void:
 	on_ground = false
 	current_slot = 0
 	ground_platform_index = -1
+	fired_this_frame = false
 	push_vel = Vector2.ZERO
 	push_timer = 0.0
 	accel_factor = 1.0
@@ -110,6 +114,7 @@ func resolve_aim_direction() -> Vector2:
 
 
 func handle_combat(dt: float, bullets: Array) -> void:
+	fired_this_frame = false
 	var current_weapon: Weapon = inventory[current_slot]
 
 	current_weapon.update_cooldown(dt)
@@ -133,6 +138,8 @@ func handle_combat(dt: float, bullets: Array) -> void:
 
 		current_weapon.fire(fire_origin, aim_dir, bullets)
 		current_weapon.cooldown = current_weapon.fire_rate
+		fired_this_frame = true
+		last_fire_type = current_weapon.type
 
 
 func apply_gravity(dt: float) -> void:

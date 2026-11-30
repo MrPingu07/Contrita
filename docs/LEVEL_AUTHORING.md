@@ -50,7 +50,7 @@ Each role resolves to a folder under `assets/tilesets/<name>/`:
 assets/tilesets/<pack>/
   tiles.png     level tiles (14×5 atlas, 25px cells)
   enemies.png   enemy frames (one row)
-  player.png    player frames (one row)
+  player.png    player animation grid (10×12, 25px cells)
   bullets.png   bullet frames (one row)
 ```
 
@@ -96,9 +96,34 @@ so existing `.txt` levels remain valid.
 Entity sheets use one row of 25×25 frames:
 
 - `enemies.png`: frame 0 patrol, 1 alert, 2 aggro, 3 memory.
-- `player.png`: frame 0 idle, 1 crouch.
 - `bullets.png`: frame index matches the weapon type (semi-auto, shotgun,
   full-auto, flamethrower).
+
+### Player animation sheet
+
+`player.png` is a **10 × 12 grid** of 25×25 cells. Each row is an animation;
+frames play left to right and 5-frame rows only use columns 0–4:
+
+| Row | Animation | Frames | FPS | Loop |
+|---|---|---|---|---|
+| 0 | Idle | 10 | 6 | yes |
+| 1 | Walking | 10 | 10 | yes |
+| 2 | Running | 10 | 14 | yes |
+| 3 | Jumping | 5 | 10 | hold |
+| 4 | Falling | 5 | 10 | yes |
+| 5 | Landing while still | 5 | 12 | once |
+| 6 | Landing while running | 5 | 12 | once |
+| 7 | Shooting semi-auto | 5 | 14 | once |
+| 8 | Shooting full-auto | 5 | 16 | yes |
+| 9 | Crouching (transition) | 5 | 10 | once |
+| 10 | Crouch idle | 5 | 6 | yes |
+| 11 | Crouch walking | 5 | 8 | yes |
+
+Animation selection is automatic: crouch states override shooting, airborne
+states override ground states, and landing/shooting play once before returning
+to idle/walk/run. Shotgun uses the semi-auto set; flamethrower uses the full-auto
+set. Legacy 2-frame player sheets are still accepted and render frame 0 for
+idle and frame 1 for crouch.
 
 The editor's `resources/level_tileset.tres` points at
 `assets/tilesets/default/tiles.png` so the TileMap painter uses the same atlas

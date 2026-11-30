@@ -22,6 +22,7 @@ var background_textures: Array[Texture2D] = []
 var background_bilinear: Array[bool] = []
 
 var player: Player = null
+var player_animator := PlayerAnimator.new()
 var runners: Array[Runner] = []
 var boxes: Array[Box] = []
 var platforms: Array[PlatformTile] = []
@@ -117,6 +118,7 @@ func load_level(level_path: String) -> void:
 	moving_platforms.assign(data.moving_platforms)
 	moving_platform_groups.assign(data.moving_platform_groups)
 	player = data.player
+	player_animator.reset()
 
 	# Pool reset, mirroring game_init_world().
 	for bullet in bullets:
@@ -255,6 +257,7 @@ func _physics_process(delta: float) -> void:
 		player.respawn()
 
 	player.handle_combat(delta, bullets)
+	player_animator.update(player, delta)
 	Bullet.update_all(bullets, delta)
 
 	Drop.update_all(drops, platform_rects, level_height, delta)
@@ -497,6 +500,23 @@ func _draw() -> void:
 
 
 func _draw_player() -> void:
+	var is_new_sheet: bool = (
+		player_texture != null
+		and player_texture.get_width() >= 10 * Defines.TILE_SIZE
+		and player_texture.get_height() >= 12 * Defines.TILE_SIZE
+	)
+	if is_new_sheet:
+		var sheet_rect := Rect2(player.x, player.y, Defines.TILE_SIZE, Defines.TILE_SIZE)
+		if _draw_atlas_cell(
+			player_texture,
+			sheet_rect,
+			player_animator.frame,
+			player_animator.current_row(),
+			player.facing < 0
+		):
+			return
+
+	# Legacy 2-frame sheet (old assets or a pack that has not been expanded).
 	var rect: Rect2
 	var frame := 0
 	if player.is_crouching:
@@ -546,6 +566,36 @@ func _draw_tile(rect: Rect2, index: int) -> bool:
 		Vector2(Defines.TILE_SIZE, Defines.TILE_SIZE)
 	)
 	draw_texture_rect_region(level_texture, rect, region)
+	return true
+
+
+func _draw_atlas_cell(
+	texture: Texture2D,
+	rect: Rect2,
+	col: int,
+	row: int,
+	flip_x: bool = false
+) -> bool:
+	if texture == null:
+		return false
+	var cell := Defines.TILE_SIZE
+	if col < 0 or row < 0:
+		return false
+	if float((col + 1) * cell) > texture.get_width():
+		return false
+	if float((row + 1) * cell) > texture.get_height():
+		return false
+	var region := Rect2(Vector2(col * cell, row * cell), Vector2(cell, cell))
+	if flip_x:
+		draw_set_transform(
+			Vector2(rect.position.x + rect.size.x, rect.position.y),
+			0.0,
+			Vector2(-1.0, 1.0)
+		)
+		draw_texture_rect_region(texture, Rect2(Vector2.ZERO, rect.size), region)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	else:
+		draw_texture_rect_region(texture, rect, region)
 	return true
 
 

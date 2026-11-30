@@ -42,6 +42,7 @@ switching and immediate-mode drawing.
 │   ├── level_codec.gd      # canonical .txt parse/encode
 │   ├── level_source.gd     # authoring scene root
 │   ├── level_entity.gd     # editor-only placement marker
+│   ├── player_animator.gd  # player sprite state machine
 │   └── game_camera.gd      # camera.c
 ├── resources/
 │   ├── Weapon.gd           # weapon_create + fire functions
@@ -319,6 +320,11 @@ world from `assets/backgrounds/<name>.png`. Layers use automatic horizontal
 depth factors; layers 2–5 additionally track the camera's vertical depth in
 the level while layer 1 stays screen-bound. Filtering is per layer (nearest by
 default, `-bilinear` suffix to smooth). See `docs/LEVEL_AUTHORING.md`.
+
+`PlayerAnimator` selects animation rows from the player's movement, ground,
+firing, landing, and crouch state, then advances frames at the per-animation
+FPS declared in `docs/LEVEL_AUTHORING.md`. Rendering reads the animation row
+and frame from that state machine; legacy 2-frame player sheets still work.
 
 `GameOverlay` draws the HUD (`WEAPON: ...` at 20,20 and the controls hint at
 20,450) and the pause canvas (75% of the screen, same options and sizes as C).
