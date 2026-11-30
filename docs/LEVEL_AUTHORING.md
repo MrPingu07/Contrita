@@ -48,7 +48,7 @@ Each role resolves to a folder under `assets/tilesets/<name>/`:
 
 ```
 assets/tilesets/<pack>/
-  tiles.png     level tiles (7×10 atlas, 25px cells)
+  tiles.png     level tiles (14×5 atlas, 25px cells)
   enemies.png   enemy frames (one row)
   player.png    player frames (one row)
   bullets.png   bullet frames (one row)
@@ -76,23 +76,22 @@ name-driven and needs no code changes.
 
 ### Atlas layouts
 
-Level tiles (`tiles.png`) are a 7×10 atlas: seven materials, each with nine
-directional variants and one isolated tile. Atlas cell `(column, row)` maps to
-spritesheet index `row * 10 + column`.
+Level tiles (`tiles.png`) are a 14×5 atlas: five materials, each with nine
+directional variants, one isolated tile, and four corner tiles. Atlas cell
+`(column, row)` maps to spritesheet index `row * 14 + column`.
 
 ```
-material 0:  7 8 9 4 5 6 1 2 3  =      (legacy tokens, unchanged)
-material 1:  a b c d e f g h i  j
-material 2:  k l m n o p q r s  t
-material 3:  u v w x y z A C D  F
-material 4:  G H I J K L N O Q  S
-material 5:  T U V W X Y Z 0 +  -
-material 6:  * / ( ) [ ] { } <  >
+material 0:  7 8 9 4 5 6 1 2 3  =   T U V W
+material 1:  a b c d e f g h i  j   X Y Z 0
+material 2:  k l m n o p q r s  t   + - * /
+material 3:  u v w x y z A C D  F   ( ) [ ]
+material 4:  G H I J K L N O Q  S   { } < >
 ```
 
-Columns 0–8 follow the original numpad order `7 8 9 / 4 5 6 / 1 2 3`; column
-9 is the material's isolated tile. The first row keeps the original token
-meanings, so existing `.txt` levels remain valid.
+Columns 0–8 follow the original numpad order `7 8 9 / 4 5 6 / 1 2 3`, column
+9 is the material's isolated tile, and columns 10–13 are the top-left,
+top-right, bottom-left, and bottom-right corner tiles. The first row keeps the
+original ten token meanings, so existing `.txt` levels remain valid.
 
 Entity sheets use one row of 25×25 frames:
 
@@ -104,7 +103,7 @@ Entity sheets use one row of 25×25 frames:
 The editor's `resources/level_tileset.tres` points at
 `assets/tilesets/default/tiles.png` so the TileMap painter uses the same atlas
 as the game. The current forest pack was migrated from the legacy 3×4 layout to
-the 7×10 layout; rows 1–6 are placeholders until real material art arrives.
+the 14×5 layout; rows 1–4 are placeholders until real material art arrives.
 The original sheet is preserved as `assets/tilesets/forest/_legacy_3x4_tiles.png`.
 
 ### Player sprite override setting

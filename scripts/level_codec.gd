@@ -7,18 +7,17 @@ extends RefCounted
 ## here so the runtime loader and the level authoring tools share one
 ## implementation.
 
-## 70 tiles: seven materials, each with nine directional variants (in numpad
-## order 7 8 9 / 4 5 6 / 1 2 3) plus one isolated tile at column 9.
-const TILE_COLUMNS := 10
-const TILE_ROWS := 7
+## 70 tiles: five materials, each with nine directional variants (numpad
+## order 7 8 9 / 4 5 6 / 1 2 3), one isolated tile, and four corners
+## (top-left, top-right, bottom-left, bottom-right).
+const TILE_COLUMNS := 14
+const TILE_ROWS := 5
 const TILE_TOKENS := [
-	"7", "8", "9", "4", "5", "6", "1", "2", "3", "=",
-	"a", "b", "c", "d", "e", "f", "g", "h", "i", "j",
-	"k", "l", "m", "n", "o", "p", "q", "r", "s", "t",
-	"u", "v", "w", "x", "y", "z", "A", "C", "D", "F",
-	"G", "H", "I", "J", "K", "L", "N", "O", "Q", "S",
-	"T", "U", "V", "W", "X", "Y", "Z", "0", "+", "-",
-	"*", "/", "(", ")", "[", "]", "{", "}", "<", ">",
+	"7", "8", "9", "4", "5", "6", "1", "2", "3", "=", "T", "U", "V", "W",
+	"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "X", "Y", "Z", "0",
+	"k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "+", "-", "*", "/",
+	"u", "v", "w", "x", "y", "z", "A", "C", "D", "F", "(", ")", "[", "]",
+	"G", "H", "I", "J", "K", "L", "N", "O", "Q", "S", "{", "}", "<", ">",
 ]
 
 static var _token_map: Dictionary = {}

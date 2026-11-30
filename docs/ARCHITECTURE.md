@@ -349,8 +349,8 @@ moving:0=-30,0,3,0.5,1,9
 | `P`   | Player spawn |
 | `1-9` | Solid tile (material 0, numpad variants) |
 | `a-i, k-s, u-z, A,C,D,G,H,I,J,K,L,N,O,Q` | Solid tiles (materials 1–4) |
-| `T-Z, 0, +, *, /, (, ), [, ], {, }, <` | Solid tiles (materials 5–6) |
-| `=, j, t, F, S, -, >` | Isolated tile, one per material |
+| `T,U,V,W, X,Y,Z,0, +,-,*,/, (,),[,], {,},<,>` | Corner tiles (4 per material) |
+| `=, j, t, F, S` | Isolated tile, one per material |
 | `=`   | Isolated tile |
 | `B`   | Destructible box |
 | `R`   | Runner |
