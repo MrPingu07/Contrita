@@ -23,10 +23,15 @@ switching and immediate-mode drawing.
 
 ```
 .
-├── assets/levels/          # .txt level files (source of truth)
+├── assets/
+│   ├── levels/             # .txt levels (shipped, end-user format)
+│   └── tilesets/           # placeholder art (real tilesets later)
+├── levels_src/             # .tscn visual authoring scenes (dev format)
+├── addons/level_editor/    # editor plugin + entity placement scenes
+├── tools/                  # headless level converter CLI
 ├── autoloads/
 │   ├── SceneManager.gd     # minimal scene dispatcher
-│   ├── LevelParser.gd      # .txt -> LevelData (no nodes, no TileMap)
+│   ├── LevelParser.gd      # .txt/.tscn -> LevelData (no TileMap at runtime)
 │   ├── ResolutionManager.gd# window sizing + aspect/window mode
 │   └── GameData.gd         # cross-scene data (current level)
 ├── scripts/
@@ -34,9 +39,13 @@ switching and immediate-mode drawing.
 │   ├── platform_tile.gd    # PlatformTile
 │   ├── exit_tile.gd        # ExitTile
 │   ├── level_data.gd       # LevelData
+│   ├── level_codec.gd      # canonical .txt parse/encode
+│   ├── level_source.gd     # authoring scene root
+│   ├── level_entity.gd     # editor-only placement marker
 │   └── game_camera.gd      # camera.c
 ├── resources/
-│   └── Weapon.gd           # weapon_create + fire functions
+│   ├── Weapon.gd           # weapon_create + fire functions
+│   └── level_tileset.tres  # shared authoring TileSet
 ├── scenes/
 │   ├── entities/
 │   │   ├── Player.gd       # player.c
@@ -53,6 +62,9 @@ switching and immediate-mode drawing.
 │   └── Main.gd/.tscn       # boot -> Menu
 └── docs/
 ```
+
+See `docs/LEVEL_AUTHORING.md` for the `.tscn` ↔ `.txt` workflow.
+
 
 All entity classes are `RefCounted` data holders (`class_name` used only for
 typing, never instantiated as scenes).

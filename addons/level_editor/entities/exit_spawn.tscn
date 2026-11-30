@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_entity.gd" id="1"]
+
+[node name="ExitSpawn" type="Marker2D"]
+script = ExtResource("1")
+kind = "exit"
+destination = "level1.txt"

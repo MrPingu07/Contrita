@@ -1,0 +1,100 @@
+# Level Authoring
+
+Contrita keeps two representations of every level:
+
+- **`.txt`** in `assets/levels/` — the shipped, end-user editable format.
+- **`.tscn`** in `levels_src/` — the visual authoring scene used in the Godot
+  editor.
+
+Both are committed. `.tscn` is the development source; `.txt` is the
+distribution artifact. The game still loads `.txt` in exported builds, while
+the editor can play a `.tscn` directly.
+
+## Why both
+
+`.tscn` is excellent inside the Godot editor (tile painting, marker gizmos,
+undo/redo), but it is not a good hand-editing or sharing format: tile data is
+serialized into packed byte arrays and node references use resource IDs. The
+project philosophy requires levels to remain easy to modify and share, so the
+canonical distribution format stays `.txt`.
+
+## Scene structure
+
+```
+level1 (LevelSource)                 # scripts/level_source.gd
+├── Tiles (TileMapLayer)             # resources/level_tileset.tres
+└── Entities
+    ├── PlayerSpawn (LevelEntity kind=player)
+    ├── RunnerSpawn (LevelEntity kind=runner)
+    ├── BoxSpawn (LevelEntity kind=box)
+    ├── ExitSpawn (LevelEntity kind=exit, destination)
+    └── MovingPlatformSpawn (LevelEntity kind=moving_platform)
+```
+
+- Grid cells are `25 × 25` px (`Defines.TILE_SIZE`), matching runtime world
+  coordinates 1:1.
+- `LevelSource` exports `tileset`, `win_condition`, `music`, `grid_size`, and
+  `extra_headers`.
+- `grid_size` may be left at `(0, 0)` to derive the size from used cells.
+  Set it explicitly when the level intentionally has empty trailing rows or
+  columns.
+- Entity scenes live in `addons/level_editor/entities/` and are editor-only.
+  They are never instantiated by the game.
+
+### Tile atlas layout
+
+`resources/level_tileset.tres` uses a 3×4 atlas. Atlas cell `(column, row)`
+maps to spritesheet index `row * 3 + column`, following the C loader:
+
+```
+index:  0 1 2      token:  7 8 9
+        3 4 5              4 5 6
+        6 7 8              1 2 3
+        9 - -              =  - -
+```
+
+`assets/tilesets/_editor_placeholder.png` is a generated placeholder so the
+editor is usable before real art exists. Replace the texture inside
+`level_tileset.tres` when a real tileset is available; the index mapping does
+not change.
+
+## Conversion rules
+
+- Tokens `7 8 9 4 5 6 1 2 3` are solid directional variants; `=` is an isolated
+  tile.
+- `P`, `R`, `B`, `E`, `M` come from the matching `LevelEntity` markers.
+  Exactly one entity may occupy a cell.
+- `moving:N` headers are emitted in row-major order of their `M` cells, which
+  matches the loader's parse-order contract.
+- Moving platform offsets are stored as signed tile offsets from the spawn.
+- Headers are written in a stable order: `tileset`, `win`, `music`, extra
+  headers, `exit:N`, `moving:N`, then `---`.
+- Unknown headers are preserved in `LevelSource.extra_headers`.
+
+## Sync policy
+
+- **Export** rewrites `assets/levels/<name>.txt` from the `.tscn` source.
+- **Import TXT** rebuilds the `.tscn` from a user-edited `.txt`.
+- `.tscn` wins by default; importing is explicit. There is no automatic
+  timestamp-based syncing, to avoid surprising overwrites.
+- CI verifies that exported `.txt` matches the committed `.txt`.
+
+The exporter, importer, and editor dock are implemented by
+`tools/level_cli.gd` and `addons/level_editor/` (see the status section below).
+
+## Playing a level
+
+Running `levels_src/<name>.tscn` directly (F6) previews it through the real
+game. `LevelSource._ready()` sets `GameData.current_level` to the scene path and
+switches to `Game.tscn`; `LevelParser` accepts both `.txt` and `.tscn`.
+
+## Status
+
+- [x] Shared text codec (`LevelCodec`).
+- [x] Authoring scene types and dedicated entity scenes.
+- [x] Placeholder tileset and `LevelTileSet`.
+- [ ] `.tscn` runtime loader (`LevelSceneReader`).
+- [ ] TXT → TSCN importer.
+- [ ] TSCN → TXT exporter.
+- [ ] Editor dock and headless CLI.
+- [ ] Round-trip / sync checks.
