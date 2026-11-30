@@ -1,6 +1,6 @@
 tileset=forest
 win=kill_all
-background2=forest2
+background2=forest
 exit:0=level2.txt
 moving:0=-30,0,3,0.5,1,9
 moving:1=-30,0,3,0.5,1,9

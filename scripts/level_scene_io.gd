@@ -54,8 +54,8 @@ static func extract(root: Node) -> LevelData:
 	if layer != null:
 		for cell in layer.get_used_cells():
 			var atlas := layer.get_cell_atlas_coords(cell)
-			var index := atlas.y * 3 + atlas.x
-			if index < 0 or index > 9:
+			var index := atlas.y * LevelCodec.TILE_COLUMNS + atlas.x
+			if index < 0 or index >= LevelCodec.TILE_TOKENS.size():
 				push_error(
 					"Level scene '%s': unsupported atlas cell %s at %s"
 					% [root.name, atlas, cell]
@@ -147,14 +147,18 @@ static func build_scene(data: LevelData, level_name: String = "Level") -> Node2D
 
 	for tile in data.platforms:
 		var index: int = tile.sprite_index
-		if index < 0 or index > 9:
+		if index < 0 or index >= LevelCodec.TILE_TOKENS.size():
 			push_error("Level build: unsupported sprite index %d" % index)
 			continue
 		var cell := Vector2i(
 			int(round(tile.rect.position.x / TILE)),
 			int(round(tile.rect.position.y / TILE))
 		)
-		tiles.set_cell(cell, 0, Vector2i(index % 3, index / 3))
+		tiles.set_cell(
+			cell,
+			0,
+			Vector2i(index % LevelCodec.TILE_COLUMNS, index / LevelCodec.TILE_COLUMNS)
+		)
 
 	var entities := Node2D.new()
 	entities.name = "Entities"

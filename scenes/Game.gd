@@ -537,9 +537,12 @@ func _draw_runner(runner: Runner) -> void:
 func _draw_tile(rect: Rect2, index: int) -> bool:
 	if level_texture == null:
 		return false
-	var idx := clampi(index, 0, 9)
+	var idx := clampi(index, 0, LevelCodec.TILE_TOKENS.size() - 1)
 	var region := Rect2(
-		Vector2(float(idx % 3), float(idx / 3)) * Defines.TILE_SIZE,
+		Vector2(
+			float(idx % LevelCodec.TILE_COLUMNS),
+			float(idx / LevelCodec.TILE_COLUMNS)
+		) * Defines.TILE_SIZE,
 		Vector2(Defines.TILE_SIZE, Defines.TILE_SIZE)
 	)
 	draw_texture_rect_region(level_texture, rect, region)

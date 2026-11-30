@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkixlc3qhxccn"
-path="res://.godot/imported/forest1.png-57797a307ec06ca666f2abe715b97a6c.ctex"
+uid="uid://cmm5onfg71k5h"
+path="res://.godot/imported/forestreal.png-2b5afa15d6b47c12f87e0f0ea15b6e62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/forest1.png"
-dest_files=["res://.godot/imported/forest1.png-57797a307ec06ca666f2abe715b97a6c.ctex"]
+source_file="res://assets/backgrounds/forestreal.png"
+dest_files=["res://.godot/imported/forestreal.png-2b5afa15d6b47c12f87e0f0ea15b6e62.ctex"]
 
 [params]
 

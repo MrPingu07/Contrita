@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do71x7cpi3x4e"
-path="res://.godot/imported/forest4.png-070ff11e12ba514eada7b59549c5f4ae.ctex"
+uid="uid://ctg1rn23s658p"
+path="res://.godot/imported/_legacy_3x4_tiles.png-481db2baf6d24ab2a38407a84d8081e7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/forest4.png"
-dest_files=["res://.godot/imported/forest4.png-070ff11e12ba514eada7b59549c5f4ae.ctex"]
+source_file="res://assets/tilesets/forest/_legacy_3x4_tiles.png"
+dest_files=["res://.godot/imported/_legacy_3x4_tiles.png-481db2baf6d24ab2a38407a84d8081e7.ctex"]
 
 [params]
 

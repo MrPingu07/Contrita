@@ -7,22 +7,19 @@ extends RefCounted
 ## here so the runtime loader and the level authoring tools share one
 ## implementation.
 
-const NUM_KEYS := ["7", "8", "9", "4", "5", "6", "1", "2", "3", "="]
+## 50 tiles: five materials, each with nine directional variants (in numpad
+## order 7 8 9 / 4 5 6 / 1 2 3) plus one isolated tile at column 9.
+const TILE_COLUMNS := 10
+const TILE_ROWS := 5
+const TILE_TOKENS := [
+	"7", "8", "9", "4", "5", "6", "1", "2", "3", "=",
+	"a", "b", "c", "d", "e", "f", "g", "h", "i", "j",
+	"k", "l", "m", "n", "o", "p", "q", "r", "s", "t",
+	"u", "v", "w", "x", "y", "z", "A", "C", "D", "F",
+	"G", "H", "I", "J", "K", "L", "N", "O", "Q", "S",
+]
 
-# Numpad token -> spritesheet index (mirrors level_loader.c).
-const NUMPAD_TO_SPRITE := {
-	"7": 0, "8": 1, "9": 2,
-	"4": 3, "5": 4, "6": 5,
-	"1": 6, "2": 7, "3": 8,
-}
-
-# Spritesheet index -> token used when writing a level back out.
-const SPRITE_TO_TOKEN := {
-	0: "7", 1: "8", 2: "9",
-	3: "4", 4: "5", 5: "6",
-	6: "1", 7: "2", 8: "3",
-	9: "=",
-}
+static var _token_map: Dictionary = {}
 
 const ENTITY_TOKENS := ["P", "R", "B", "E", "M"]
 const KNOWN_HEADER_PREFIXES := [
@@ -30,6 +27,19 @@ const KNOWN_HEADER_PREFIXES := [
 	"enemy_tileset", "enemies", "player_tileset", "player",
 	"bullet_tileset", "bullets", "exit:", "moving:",
 ]
+
+
+static func token_to_index(token: String) -> int:
+	if _token_map.is_empty():
+		for i in range(TILE_TOKENS.size()):
+			_token_map[TILE_TOKENS[i]] = i
+	return int(_token_map.get(token, -1))
+
+
+static func token_for_index(index: int) -> String:
+	if index >= 0 and index < TILE_TOKENS.size():
+		return str(TILE_TOKENS[index])
+	return "."
 
 
 static func parse(path: String) -> LevelData:
@@ -172,11 +182,10 @@ static func parse(path: String) -> LevelData:
 							mp.sprite_index = int(header["sprite_index"])
 						data.moving_platforms.append(mp)
 						data.moving_platform_count += 1
-				"=":
-					sprite_index = 9
 				_:
-					if NUMPAD_TO_SPRITE.has(ch):
-						sprite_index = int(NUMPAD_TO_SPRITE[ch])
+					var tile_index := token_to_index(ch)
+					if tile_index >= 0:
+						sprite_index = tile_index
 
 			if sprite_index >= 0 and data.platform_count < Defines.MAX_PLATFORMS:
 				data.platforms.append(PlatformTile.new(pos_x, pos_y, sprite_index))
@@ -236,7 +245,7 @@ static func encode(data: LevelData) -> String:
 		if not _in_grid(cell, cols, rows):
 			push_error("Tile outside encoded grid at %s" % cell)
 			continue
-		var token: String = SPRITE_TO_TOKEN.get(tile.sprite_index, ".")
+		var token: String = token_for_index(tile.sprite_index)
 		_place(grid, cell, token, "tile")
 
 	if data.player != null:

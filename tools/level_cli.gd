@@ -100,6 +100,8 @@ func _export(tscn_path: String) -> bool:
 
 func _check_all() -> bool:
 	var failed := false
+	if not _check_tileset():
+		failed = true
 	var sources := _list(SRC_DIR, ".tscn")
 	if sources.is_empty():
 		push_error("No .tscn sources found in %s" % SRC_DIR)
@@ -119,6 +121,31 @@ func _check_all() -> bool:
 		else:
 			print("ok %s" % txt_path)
 	return failed
+
+
+func _check_tileset() -> bool:
+	var seen := {}
+	for token in LevelCodec.TILE_TOKENS:
+		if seen.has(token):
+			push_error("Duplicate tile token: %s" % token)
+			return false
+		seen[token] = true
+
+	var tileset := load("res://resources/level_tileset.tres") as TileSet
+	if tileset == null:
+		push_error("Missing resources/level_tileset.tres")
+		return false
+	var source := tileset.get_source(0) as TileSetAtlasSource
+	if source == null:
+		push_error("level_tileset.tres has no atlas source")
+		return false
+	if source.get_tiles_count() != LevelCodec.TILE_TOKENS.size():
+		push_error(
+			"TileSet has %d tiles but the token table has %d"
+			% [source.get_tiles_count(), LevelCodec.TILE_TOKENS.size()]
+		)
+		return false
+	return true
 
 
 func _resolve(value: String, dir: String, ext: String) -> String:
