@@ -1,0 +1,17 @@
+{
+  "mcp": {
+    "servers": {
+      "godot": {
+        "type": "local",
+        "command": [
+          "node",
+          "/home/jdmr/Proyectos/tugcantopaloglu---godot-mcp/build/index.js",
+          "--env",
+          "GODOT_PATH=/usr/bin/godot",
+          "--env",
+          "DEBUG=true"
+        ]
+      }
+    }
+  }
+}
