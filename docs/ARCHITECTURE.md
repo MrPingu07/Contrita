@@ -316,7 +316,7 @@ to the level `tileset` pack and then to `assets/tilesets/default/`. See
 
 `background1`..`background5` add screen-space parallax layers drawn behind the
 world from `assets/backgrounds/<name>.png`. Layers use automatic horizontal
-depth factors; layers 2–5 additionally track the player's vertical depth in
+depth factors; layers 2–5 additionally track the camera's vertical depth in
 the level while layer 1 stays screen-bound. See `docs/LEVEL_AUTHORING.md`.
 
 `GameOverlay` draws the HUD (`WEAPON: ...` at 20,20 and the controls hint at

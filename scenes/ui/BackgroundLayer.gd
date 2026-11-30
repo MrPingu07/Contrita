@@ -71,6 +71,11 @@ func _draw() -> void:
 func _level_depth() -> float:
 	if game == null:
 		return 0.5
-	var span: float = maxf(float(game.level_height) - Defines.TILE_SIZE, 1.0)
-	var y: float = game.player.y if game.player != null else game.camera.target.y
-	return clampf(y / span, 0.0, 1.0)
+	var cam = game.camera
+	var half_h: float = cam.offset.y / cam.zoom
+	var top: float = half_h
+	var bottom: float = float(game.level_height) - half_h
+	var span: float = bottom - top
+	if span <= 0.001:
+		return 0.5
+	return clampf((cam.target.y - top) / span, 0.0, 1.0)
