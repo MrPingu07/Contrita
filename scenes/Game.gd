@@ -503,7 +503,7 @@ func _draw_player() -> void:
 	var is_new_sheet: bool = (
 		player_texture != null
 		and player_texture.get_width() >= 10 * Defines.TILE_SIZE
-		and player_texture.get_height() >= 12 * Defines.TILE_SIZE
+		and player_texture.get_height() >= 16 * Defines.TILE_SIZE
 	)
 	if is_new_sheet:
 		var sheet_rect := Rect2(player.x, player.y, Defines.TILE_SIZE, Defines.TILE_SIZE)

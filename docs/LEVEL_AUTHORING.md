@@ -50,7 +50,7 @@ Each role resolves to a folder under `assets/tilesets/<name>/`:
 assets/tilesets/<pack>/
   tiles.png     level tiles (14×5 atlas, 25px cells)
   enemies.png   enemy frames (one row)
-  player.png    player animation grid (10×12, 25px cells)
+  player.png    player animation grid (10×16, 25px cells)
   bullets.png   bullet frames (one row)
 ```
 
@@ -101,7 +101,7 @@ Entity sheets use one row of 25×25 frames:
 
 ### Player animation sheet
 
-`player.png` is a **10 × 12 grid** of 25×25 cells. Each row is an animation;
+`player.png` is a **10 × 16 grid** of 25×25 cells. Each row is an animation;
 frames play left to right and 5-frame rows only use columns 0–4:
 
 | Row | Animation | Frames | FPS | Loop |
@@ -115,9 +115,13 @@ frames play left to right and 5-frame rows only use columns 0–4:
 | 6 | Landing while running | 5 | 12 | once |
 | 7 | Shooting semi-auto | 5 | 14 | once |
 | 8 | Shooting full-auto | 5 | 16 | yes |
-| 9 | Crouching (transition) | 5 | 10 | once |
-| 10 | Crouch idle | 5 | 6 | yes |
-| 11 | Crouch walking | 5 | 8 | yes |
+| 9 | Shooting semi-auto walking | 5 | 14 | once |
+| 10 | Shooting full-auto walking | 5 | 16 | yes |
+| 11 | Shooting semi-auto running | 5 | 14 | once |
+| 12 | Shooting full-auto running | 5 | 16 | yes |
+| 13 | Crouching (transition) | 5 | 10 | once |
+| 14 | Crouch idle | 5 | 6 | yes |
+| 15 | Crouch walking | 5 | 8 | yes |
 
 Animation selection is automatic: crouch states override shooting, airborne
 states override ground states, and landing/shooting play once before returning
