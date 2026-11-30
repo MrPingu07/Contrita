@@ -18,6 +18,8 @@ var level_texture: Texture2D = null
 var enemy_texture: Texture2D = null
 var player_texture: Texture2D = null
 var bullet_texture: Texture2D = null
+var background_textures: Array[Texture2D] = []
+var background_origin: Vector2 = Vector2.ZERO
 
 var player: Player = null
 var runners: Array[Runner] = []
@@ -44,6 +46,7 @@ var pause_mode_cursor: int = 0
 
 var camera_node: Camera2D = null
 var overlay: Control = null
+var background_layer = null
 
 var _loaded: bool = false
 var _current_level_path: String = ""
@@ -56,6 +59,10 @@ func _ready() -> void:
 	overlay = get_node_or_null("OverlayLayer/Overlay") as Control
 	if overlay and overlay.has_method("set_game"):
 		overlay.set_game(self)
+
+	background_layer = get_node_or_null("BackgroundLayer/Background")
+	if background_layer and background_layer.has_method("set_game"):
+		background_layer.set_game(self)
 
 	# Pre-allocate the fixed-size pools, exactly like game_init_world().
 	bullets.clear()
@@ -97,6 +104,7 @@ func load_level(level_path: String) -> void:
 	tileset = data.tileset
 	win_condition = data.win_condition
 	_resolve_tilesets(data)
+	_resolve_backgrounds(data)
 
 	platforms.assign(data.platforms)
 	static_platform_rects.clear()
@@ -134,6 +142,9 @@ func load_level(level_path: String) -> void:
 	var screen_size := _screen_size()
 	camera.init(Vector2(player.x + 20.0, player.y + 20.0), screen_size)
 	_apply_camera_to_node()
+	background_origin = camera.target
+	if background_layer != null:
+		background_layer.queue_redraw()
 
 	GameData.current_level = level_path
 	GameData.kill_count = 0
@@ -152,6 +163,16 @@ func _resolve_tilesets(data: LevelData) -> void:
 	enemy_texture = Assets.role_texture(enemy_pack, "enemies")
 	player_texture = Assets.role_texture(player_pack, "player")
 	bullet_texture = Assets.role_texture(bullet_pack, "bullets")
+
+
+func _resolve_backgrounds(data: LevelData) -> void:
+	background_textures.clear()
+	for i in range(5):
+		background_textures.append(Assets.background_texture(data.backgrounds[i]))
+
+
+func is_level_loaded() -> bool:
+	return _loaded
 
 
 func _screen_size() -> Vector2:

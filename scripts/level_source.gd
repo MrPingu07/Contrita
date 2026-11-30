@@ -17,6 +17,12 @@ extends Node2D
 @export var enemy_tileset: String = ""
 @export var player_tileset: String = ""
 @export var bullet_tileset: String = ""
+@export_group("Backgrounds")
+@export var background1: String = ""
+@export var background2: String = ""
+@export var background3: String = ""
+@export var background4: String = ""
+@export var background5: String = ""
 ## Leave at (0, 0) to derive the size from used tiles/entities. Set explicitly
 ## when the .txt level intentionally has empty trailing rows or columns.
 @export var grid_size: Vector2i = Vector2i.ZERO

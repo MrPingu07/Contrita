@@ -96,6 +96,16 @@ static func parse(path: String) -> LevelData:
 			data.player_tileset = value
 		elif key == "bullet_tileset" or key == "bullets":
 			data.bullet_tileset = value
+		elif key.begins_with("background"):
+			var suffix := key.substr(10)
+			if suffix.is_valid_int():
+				var bg_index := int(suffix)
+				if bg_index >= 1 and bg_index <= 5:
+					data.backgrounds[bg_index - 1] = value
+				else:
+					data.extra_headers[key] = value
+			else:
+				data.extra_headers[key] = value
 		elif key.begins_with("exit:"):
 			var idx := int(key.substr(5))
 			if idx >= 0 and idx < Defines.MAX_EXITS:
@@ -253,6 +263,9 @@ static func encode(data: LevelData) -> String:
 		out.append("player_tileset=%s" % data.player_tileset)
 	if not data.bullet_tileset.is_empty():
 		out.append("bullet_tileset=%s" % data.bullet_tileset)
+	for i in range(5):
+		if not data.backgrounds[i].is_empty():
+			out.append("background%d=%s" % [i + 1, data.backgrounds[i]])
 
 	var extra_keys: Array = data.extra_headers.keys()
 	extra_keys.sort()
@@ -320,6 +333,8 @@ static func _compute_wall_faces(data: LevelData) -> void:
 
 
 static func _is_known_header(key: String) -> bool:
+	if key.begins_with("background") and key.substr(10).is_valid_int():
+		return true
 	for prefix in KNOWN_HEADER_PREFIXES:
 		if key == prefix or (prefix.ends_with(":") and key.begins_with(prefix)):
 			return true

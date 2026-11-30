@@ -32,6 +32,9 @@ Packs live in `assets/tilesets/<name>/` with `tiles.png`, `enemies.png`,
 The main menu setting **Allow levels to overwrite player sprites** controls
 whether a level's `player_tileset` is used.
 
+Optional `background1`..`background5` headers add parallax layers from
+`assets/backgrounds/<name>.png`, ordered from farthest to nearest.
+
 ```bash
 # Rebuild authored scenes from TXT
 godot --headless --path . --script res://tools/level_cli.gd -- import-all

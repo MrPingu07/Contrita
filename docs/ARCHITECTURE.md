@@ -93,8 +93,9 @@ SceneManager.change_scene("res://scenes/Game.tscn",
   authoring tools use it so runtime loading and export share one format.
 - Recognized headers: `tileset` (alias `level`), `win`, `music`,
   `enemy_tileset` (alias `enemies`), `player_tileset` (alias `player`),
-  `bullet_tileset` (alias `bullets`), `exit:N`, `moving:N`. Unknown
-  `key=value` headers are preserved in `LevelData.extra_headers`.
+  `bullet_tileset` (alias `bullets`), `background1`..`background5`, `exit:N`,
+  `moving:N`. Unknown `key=value` headers are preserved in
+  `LevelData.extra_headers`.
 - maps numpad tokens to sprite indices
 - turns `M` tiles into `MovingPlatform`s matched to `moving:N` by parse order
 - resolves moving paths (header offset + spawn position)
@@ -313,6 +314,10 @@ Tileset packs live in `assets/tilesets/<name>/` (`tiles.png`, `enemies.png`,
 to the level `tileset` pack and then to `assets/tilesets/default/`. See
 `docs/LEVEL_AUTHORING.md` for the full header and atlas conventions.
 
+`background1`..`background5` add screen-space parallax layers drawn behind the
+world from `assets/backgrounds/<name>.png`, with automatic depth factors and
+wide-image reveal as described in `docs/LEVEL_AUTHORING.md`.
+
 `GameOverlay` draws the HUD (`WEAPON: ...` at 20,20 and the controls hint at
 20,450) and the pause canvas (75% of the screen, same options and sizes as C).
 
@@ -325,6 +330,8 @@ tileset=forest
 enemy_tileset=forest
 player_tileset=forest
 bullet_tileset=forest
+background1=sky
+background2=mountains
 win=kill_all
 exit:0=level2.txt
 moving:0=-30,0,3,0.5,1,9

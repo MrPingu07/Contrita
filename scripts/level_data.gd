@@ -18,6 +18,7 @@ var music: String = ""
 var enemy_tileset: String = ""
 var player_tileset: String = ""
 var bullet_tileset: String = ""
+var backgrounds: Array[String] = ["", "", "", "", ""]
 var extra_headers: Dictionary = {}
 var exits: Array[ExitTile] = []
 var exit_count: int = 0

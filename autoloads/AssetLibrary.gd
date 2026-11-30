@@ -30,6 +30,20 @@ func role_texture(pack_name: String, role: String) -> Texture2D:
 	return tex
 
 
+func background_texture(image_name: String) -> Texture2D:
+	var name := image_name.strip_edges()
+	if name.is_empty():
+		return null
+	var path: String
+	if name.begins_with("res://"):
+		path = name
+	elif name.ends_with(".png"):
+		path = "res://assets/backgrounds/" + name
+	else:
+		path = "res://assets/backgrounds/" + name + ".png"
+	return _load_cached(path)
+
+
 func clear_cache() -> void:
 	_cache.clear()
 
@@ -39,17 +53,20 @@ func _resolve(pack_name: String, role: String) -> Texture2D:
 	if name.is_empty():
 		return null
 	for path in _candidates(name, role):
-		if _cache.has(path):
-			if _cache[path] != null:
-				return _cache[path]
-			continue
-		var tex: Texture2D = null
-		if ResourceLoader.exists(path):
-			tex = load(path) as Texture2D
-		_cache[path] = tex
+		var tex := _load_cached(path)
 		if tex != null:
 			return tex
 	return null
+
+
+func _load_cached(path: String) -> Texture2D:
+	if _cache.has(path):
+		return _cache[path]
+	var tex: Texture2D = null
+	if ResourceLoader.exists(path):
+		tex = load(path) as Texture2D
+	_cache[path] = tex
+	return tex
 
 
 func _candidates(name: String, role: String) -> Array[String]:

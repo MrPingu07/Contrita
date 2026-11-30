@@ -34,7 +34,8 @@ level1 (LevelSource)                 # scripts/level_source.gd
 - Grid cells are `25 × 25` px (`Defines.TILE_SIZE`), matching runtime world
   coordinates 1:1.
 - `LevelSource` exports `tileset`, `win_condition`, `music`, `enemy_tileset`,
-  `player_tileset`, `bullet_tileset`, `grid_size`, and `extra_headers`.
+  `player_tileset`, `bullet_tileset`, `background1`..`background5`,
+  `grid_size`, and `extra_headers`.
 - `grid_size` may be left at `(0, 0)` to derive the size from used cells.
   Set it explicitly when the level intentionally has empty trailing rows or
   columns.
@@ -107,6 +108,28 @@ as the game.
 
 The setting is persisted in `user://settings.cfg`.
 
+### Background layers
+
+Optional `background1=...` through `background5=...` headers add screen-space
+parallax layers:
+
+```
+background1=sky
+background2=mountains
+background3=trees
+```
+
+- Names resolve to `assets/backgrounds/<name>.png`; `.png` and explicit
+  `res://...` paths are also accepted.
+- `background1` is the farthest layer (static), `background5` the nearest.
+  Parallax factors are `0.0, 0.2, 0.4, 0.6, 0.8`, applied against camera
+  movement and clamped inside a small overscan so no empty edges appear.
+- Height always fills the screen. If the image is wider than 4:3, its extra
+  width is revealed on wider displays instead of being stretched. A 4:3 or
+  narrower image is stretched horizontally to fill.
+- Layers draw in order `1` → `5`, behind the game world.
+- Missing files are skipped silently.
+
 ## Conversion rules
 
 - Tokens `7 8 9 4 5 6 1 2 3` are solid directional variants; `=` is an isolated
@@ -117,8 +140,8 @@ The setting is persisted in `user://settings.cfg`.
   matches the loader's parse-order contract.
 - Moving platform offsets are stored as signed tile offsets from the spawn.
 - Headers are written in a stable order: `tileset`, `win`, `music`,
-  `enemy_tileset`, `player_tileset`, `bullet_tileset`, extra headers, `exit:N`,
-  `moving:N`, then `---`.
+  `enemy_tileset`, `player_tileset`, `bullet_tileset`, `background1..5`,
+  extra headers, `exit:N`, `moving:N`, then `---`.
 - Unknown headers are preserved in `LevelSource.extra_headers`.
 
 ## Commands

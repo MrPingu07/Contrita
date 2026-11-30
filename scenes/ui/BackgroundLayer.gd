@@ -1,0 +1,61 @@
+extends Control
+
+## Screen-space parallax backgrounds (background1..5 level headers).
+## Layer 1 is the farthest (static); 5 is the nearest (moves the most).
+
+const PARALLAX := [0.0, 0.2, 0.4, 0.6, 0.8]
+const OVERSCAN := 0.06
+
+var game = null
+
+
+func set_game(value) -> void:
+	game = value
+	queue_redraw()
+
+
+func _process(_delta: float) -> void:
+	if game != null:
+		queue_redraw()
+
+
+func _draw() -> void:
+	if game == null or not game.is_level_loaded():
+		return
+
+	var screen := size
+	if screen.x <= 0.0 or screen.y <= 0.0:
+		screen = get_viewport_rect().size
+	if screen.x <= 0.0 or screen.y <= 0.0:
+		return
+
+	var cam = game.camera
+	var delta: Vector2 = cam.target - game.background_origin
+
+	for i in range(5):
+		if i >= game.background_textures.size():
+			break
+		var tex: Texture2D = game.background_textures[i]
+		if tex == null:
+			continue
+
+		# Height fills the screen. Wider art reveals its extra width instead of
+		# stretching; 4:3-or-narrower art is stretched to fill.
+		var aspect: float = float(tex.get_width()) / float(tex.get_height())
+		var scaled_w: float = screen.y * aspect
+		var base_w: float = maxf(screen.x, scaled_w) if aspect > 4.0 / 3.0 else screen.x
+
+		var factor: float = PARALLAX[i]
+		var overscan: float = OVERSCAN * factor
+		var draw_w: float = base_w * (1.0 + overscan * 2.0)
+		var draw_h: float = screen.y * (1.0 + overscan * 2.0)
+		var max_x: float = maxf(0.0, (draw_w - screen.x) * 0.5)
+		var max_y: float = maxf(0.0, (draw_h - screen.y) * 0.5)
+
+		var px: float = clampf(-delta.x * cam.zoom * factor, -max_x, max_x)
+		var py: float = clampf(-delta.y * cam.zoom * factor, -max_y, max_y)
+		var pos := Vector2(
+			(screen.x - draw_w) * 0.5 + px,
+			(screen.y - draw_h) * 0.5 + py
+		)
+		draw_texture_rect(tex, Rect2(pos, Vector2(draw_w, draw_h)), false)
