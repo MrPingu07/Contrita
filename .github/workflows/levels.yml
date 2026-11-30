@@ -13,7 +13,7 @@ jobs:
       - name: Install Godot
         run: |
           curl -fsSL -o godot.zip \
-            https://github.com/godotengine/godot/releases/download/4.8-rc1/Godot_v4.8-rc1_linux.x86_64.zip
+            https://github.com/godotengine/godot-builds/releases/download/4.8-rc1/Godot_v4.8-rc1_linux.x86_64.zip
           unzip -q godot.zip
           mv Godot_v4.8-rc1_linux.x86_64 godot
           chmod +x godot
